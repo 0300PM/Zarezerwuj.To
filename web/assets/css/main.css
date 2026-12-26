@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink-50: #f5f7f6;
+  --color-ink-100: #e6ebe9;
+  --color-ink-200: #c8d3cf;
+  --color-ink-300: #9fb1ab;
+  --color-ink-400: #70867f;
+  --color-ink-500: #556962;
+  --color-ink-600: #3f4f4a;
+  --color-ink-700: #2c3a36;
+  --color-ink-800: #1c2725;
+  --color-ink-900: #121a19;
+  --color-ink-950: #0a100f;
+
+  --color-moss-50: #eefaf1;
+  --color-moss-100: #d6f2dd;
+  --color-moss-200: #b0e4c0;
+  --color-moss-300: #7fce9b;
+  --color-moss-400: #4fb377;
+  --color-moss-500: #2f9558;
+  --color-moss-600: #207846;
+  --color-moss-700: #1a5e39;
+  --color-moss-800: #174a2f;
+  --color-moss-900: #133c28;
+
+  --color-clay-50: #fdf5ef;
+  --color-clay-100: #fae8db;
+  --color-clay-200: #f4cfb6;
+  --color-clay-300: #ecae88;
+  --color-clay-400: #e1875a;
+  --color-clay-500: #d66a3a;
+  --color-clay-600: #c1522c;
+  --color-clay-700: #a04126;
+  --color-clay-800: #813724;
+  --color-clay-900: #6a3021;
+
+  --radius-card: 1.375rem;
+  --radius-pill: 999px;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--color-ink-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark,
+html.dark body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-50);
+}
+
+body {
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-toast-progress {
+  animation: toast-progress 2s linear forwards;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.surface-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-ink-200);
+  background: #ffffff;
+}
+
+.dark .surface-card {
+  border-color: color-mix(in oklab, var(--color-ink-50) 12%, transparent);
+  background: var(--color-ink-900);
+}
