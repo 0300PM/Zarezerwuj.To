@@ -16,8 +16,8 @@ export class BookingOptionsQuery {
     @InjectRepository(UserIdentitySettingsEntity)
     private readonly identities: Repository<UserIdentitySettingsEntity>,
     @InjectRepository(BranchEntity) private readonly branches: Repository<BranchEntity>,
-    @InjectRepository(UnitEntity) private readonly units: Repository<UnitEntity>,
-    @InjectRepository(ActivityEntity) private readonly activities: Repository<ActivityEntity>,
+    @InjectRepository(UnitEntity) private readonly unitsRepository: Repository<UnitEntity>,
+    @InjectRepository(ActivityEntity) private readonly activitiesRepository: Repository<ActivityEntity>,
     private readonly availability: AvailabilityService,
   ) {}
 
@@ -35,7 +35,7 @@ export class BookingOptionsQuery {
     const identity = await this.resolveIdentity(slug);
     const userId = identity.user_id;
 
-    return this.units
+    return this.unitsRepository
       .createQueryBuilder('unit')
       .innerJoin('unit.branch', 'branch')
       .where('unit.user_id = :userId', { userId })
@@ -55,13 +55,13 @@ export class BookingOptionsQuery {
     const identity = await this.resolveIdentity(slug);
     const userId = identity.user_id;
 
-    const unit = await this.units.findOne({ where: { user_id: userId, public_id: unitPublicId } });
+    const unit = await this.unitsRepository.findOne({ where: { user_id: userId, public_id: unitPublicId } });
 
     if (!unit) {
       throw new NotFoundException('Unit not found.');
     }
 
-    const rows = await this.activities
+    const rows = await this.activitiesRepository
       .createQueryBuilder('activity')
       .innerJoin('prices', 'price', 'price.activity_id = activity.id AND price.unit_id = :unitId', {
         unitId: unit.id,
@@ -104,7 +104,7 @@ export class BookingOptionsQuery {
       throw new NotFoundException('Branch not found.');
     }
 
-    const unit = await this.units.findOne({
+    const unit = await this.unitsRepository.findOne({
       where: { user_id: userId, public_id: unitPublicId, branch_id: branch.id },
     });
 
@@ -112,7 +112,7 @@ export class BookingOptionsQuery {
       throw new NotFoundException('Unit not found.');
     }
 
-    const activity = await this.activities
+    const activity = await this.activitiesRepository
       .createQueryBuilder('activity')
       .innerJoin('prices', 'price', 'price.activity_id = activity.id AND price.unit_id = :unitId', {
         unitId: unit.id,
