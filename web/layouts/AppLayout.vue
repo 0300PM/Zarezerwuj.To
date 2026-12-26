@@ -1,9 +1,10 @@
 <script setup lang="ts">
 const { isDark, toggleTheme, initTheme } = useTheme();
-const { user, load, logout, bookingMode } = useAuth();
+const { user, load, logout, bookingMode, demo, restoreDemo } = useAuth();
 
 onMounted(() => {
   initTheme();
+  restoreDemo();
   void load();
 });
 
@@ -55,6 +56,12 @@ const navigation = computed(() => {
         </nav>
 
         <div class="flex items-center gap-2">
+          <span
+            v-if="demo"
+            class="hidden rounded-full bg-clay-100 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-clay-700 sm:inline-flex dark:bg-clay-900/50 dark:text-clay-200"
+          >
+            Demo
+          </span>
           <LocaleSwitcher />
           <button
             type="button"
@@ -70,7 +77,7 @@ const navigation = computed(() => {
             class="hidden rounded-full px-3 py-1.5 text-sm font-medium text-ink-500 transition hover:text-clay-600 sm:block dark:text-ink-300"
             @click="logout"
           >
-            Wyloguj
+            {{ demo ? 'Wyjdź z demo' : 'Wyloguj' }}
           </button>
         </div>
       </div>

@@ -4,8 +4,21 @@ interface ApiError {
 
 export function useApi() {
   const config = useRuntimeConfig();
+  const demo = useState<boolean>('demo-mode', () => false);
+  const demoApi = useDemoApi();
 
   const request = async <T>(path: string, options: Record<string, unknown> = {}): Promise<T> => {
+    const method = String(options.method ?? 'GET').toUpperCase();
+
+    if (demo.value) {
+      return demoApi.request<T>(
+        path,
+        method,
+        (options.query ?? {}) as Record<string, unknown>,
+        (options.body ?? {}) as Record<string, unknown>,
+      );
+    }
+
     const base = config.public.apiBase as string;
 
     try {

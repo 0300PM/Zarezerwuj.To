@@ -3,11 +3,23 @@ definePageMeta({ layout: 'public' });
 
 useHead({ title: 'Zarezerwuj.To — rezerwacje online' });
 
+
+const demoOpen = ref(false);
+
 const highlights = [
   { title: 'Terminy w czasie rzeczywistym', text: 'Dostępność liczona z godzin pracy, nieobecności i istniejących rezerwacji.' },
   { title: 'Oddziały, jednostki, ceny', text: 'Jedna struktura dla usług: oddział, jednostka, aktywność i cena.' },
   { title: 'Nieruchomości', text: 'Tryb najmu z ceną za noc lub za miesiąc, kaucją i minimalnym okresem.' },
 ];
+
+const openDemo = () => {
+  demoOpen.value = true;
+};
+
+const finishDemo = async () => {
+  demoOpen.value = false;
+  await navigateTo('/dashboard');
+};
 </script>
 
 <template>
@@ -25,6 +37,13 @@ const highlights = [
           nieruchomości.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
+          <button
+            type="button"
+            class="rounded-full bg-clay-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-clay-600"
+            @click="openDemo"
+          >
+            Wypróbuj demo
+          </button>
           <NuxtLink
             to="/login"
             class="rounded-full bg-moss-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-moss-700"
@@ -38,6 +57,9 @@ const highlights = [
             Panel
           </NuxtLink>
         </div>
+        <p class="mt-3 text-xs text-ink-400">
+          Demo działa na przykładowych danych w przeglądarce — bez zakładania konta.
+        </p>
       </div>
 
       <div class="surface-card p-6">
@@ -54,5 +76,7 @@ const highlights = [
         </div>
       </div>
     </div>
+
+    <DemoLoginOverlay :open="demoOpen" @close="demoOpen = false" @done="finishDemo" />
   </section>
 </template>

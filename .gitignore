@@ -28,7 +28,7 @@ Thumbs.db
 auth.json
 
 # Node
-/node_modules
+node_modules
 
 # Build
 /public/build
