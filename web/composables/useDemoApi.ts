@@ -466,8 +466,8 @@ export function useDemoApi() {
       const slots: { starts_at: string; ends_at: string }[] = [];
 
       for (const window of windows) {
-        const [startHour, startMinute] = String(window.start_time).split(':').map(Number);
-        const [endHour, endMinute] = String(window.end_time).split(':').map(Number);
+        const [startHour = 0, startMinute = 0] = String(window.start_time).split(':').map(Number);
+        const [endHour = 0, endMinute = 0] = String(window.end_time).split(':').map(Number);
         const start = startHour * 60 + startMinute;
         const end = endHour * 60 + endMinute;
 
