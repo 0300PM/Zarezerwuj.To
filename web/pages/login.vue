@@ -4,7 +4,7 @@ definePageMeta({ layout: 'auth-layout' });
 const config = useRuntimeConfig();
 const { showFlash } = useFlash();
 
-useHead({ title: 'Zaloguj się — Zarezerwuj.To' });
+useSeo({ title: 'Zaloguj się — Zarezerwuj.To', description: 'Zaloguj się kontem Google, aby zarządzać rezerwacjami w Zarezerwuj.To.' });
 
 const startGoogleLogin = () => {
   const base = config.public.apiBase as string;

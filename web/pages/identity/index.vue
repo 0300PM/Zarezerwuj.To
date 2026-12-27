@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Tożsamość — Zarezerwuj.To' });
+useSeo({ title: 'Tożsamość — Zarezerwuj.To', description: 'Ustaw markę, adres publicznej strony i domyślny język.', robots: 'noindex, nofollow' });
 
 interface IdentityPage {
   identity: {

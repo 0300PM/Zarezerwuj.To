@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'public-layout' });
 
-useHead({ title: 'Regulamin — Zarezerwuj.To' });
+useSeo({ title: 'Regulamin i polityka prywatności — Zarezerwuj.To', description: 'Regulamin korzystania z serwisu Zarezerwuj.To oraz polityka prywatności.' });
 </script>
 
 <template>

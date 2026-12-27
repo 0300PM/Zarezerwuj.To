@@ -1,7 +1,51 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'public-layout' });
 
-useHead({ title: 'Zarezerwuj.To — rezerwacje online' });
+const runtimeConfig = useRuntimeConfig();
+const siteUrl = String(runtimeConfig.public.siteUrl ?? 'https://zarezerwuj.to').replace(/\/$/, '');
+
+useSeo({
+  title: 'Zarezerwuj.To — rezerwacje online dla usług i nieruchomości',
+  description:
+    'Zarezerwuj.To to darmowy system rezerwacji online: godziny pracy, nieobecności i istniejące rezerwacje w jednym kalendarzu. Dla salonów, gabinetów i najmu nieruchomości.',
+  path: '/',
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Zarezerwuj.To',
+      url: siteUrl,
+      inLanguage: 'pl-PL',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${siteUrl}/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Zarezerwuj.To',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: siteUrl,
+      description:
+        'System rezerwacji online dla małych firm usługowych i najmu nieruchomości — dostępność liczona z godzin pracy, nieobecności i istniejących rezerwacji.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'PLN',
+      },
+      featureList: [
+        'Rezerwacje online 24/7',
+        'Kalendarz dostępności bez kolizji terminów',
+        'Oddziały, jednostki i cennik usług',
+        'Tryb najmu nieruchomości (za noc lub za miesiąc)',
+        'Integracja z Kalendarzem Google',
+      ],
+    },
+  ],
+});
 
 
 const demoOpen = ref(false);

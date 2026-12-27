@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Nieruchomości — Zarezerwuj.To' });
+useSeo({ title: 'Nieruchomości — Zarezerwuj.To', description: 'Zarządzaj nieruchomościami i cenami najmu.', robots: 'noindex, nofollow' });
 
 interface PropertyRow {
   public_id: string;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Kraje — Zarezerwuj.To' });
+useSeo({ title: 'Kraje — Zarezerwuj.To', description: 'Wybierz kraje obsługiwane w panelu.', robots: 'noindex, nofollow' });
 
 interface Row {
   id: number;

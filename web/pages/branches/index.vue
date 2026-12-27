@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Oddziały — Zarezerwuj.To' });
+useSeo({ title: 'Oddziały — Zarezerwuj.To', description: 'Zarządzaj oddziałami i godzinami pracy.', robots: 'noindex, nofollow' });
 
 const api = useApi();
 const { showFlash } = useFlash();

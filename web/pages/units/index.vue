@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Jednostki — Zarezerwuj.To' });
+useSeo({ title: 'Jednostki — Zarezerwuj.To', description: 'Zarządzaj jednostkami, godzinami pracy i nieobecnościami.', robots: 'noindex, nofollow' });
 
 const api = useApi();
 const { showFlash } = useFlash();

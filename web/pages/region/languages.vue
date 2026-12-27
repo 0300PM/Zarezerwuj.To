@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Języki — Zarezerwuj.To' });
+useSeo({ title: 'Języki — Zarezerwuj.To', description: 'Wybierz języki obsługiwane w panelu.', robots: 'noindex, nofollow' });
 
 interface Row {
   id: number;

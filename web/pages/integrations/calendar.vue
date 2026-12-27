@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Kalendarz — Zarezerwuj.To' });
+useSeo({ title: 'Kalendarz — Zarezerwuj.To', description: 'Połącz kalendarz Google i wybierz kalendarz na rezerwacje.', robots: 'noindex, nofollow' });
 
 interface CalendarPage {
   integration: { id: number; email: string | null; is_active: boolean } | null;

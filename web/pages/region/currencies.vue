@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Waluty — Zarezerwuj.To' });
+useSeo({ title: 'Waluty — Zarezerwuj.To', description: 'Wybierz waluty obsługiwane w panelu.', robots: 'noindex, nofollow' });
 
 interface Row {
   id: number;

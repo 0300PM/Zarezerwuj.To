@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Ceny — Zarezerwuj.To' });
+useSeo({ title: 'Cennik — Zarezerwuj.To', description: 'Ustaw ceny usług dla jednostek i oddziałów.', robots: 'noindex, nofollow' });
 
 interface PriceRow {
   id: number;

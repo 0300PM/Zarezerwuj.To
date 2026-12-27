@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Aktywności — Zarezerwuj.To' });
+useSeo({ title: 'Usługi — Zarezerwuj.To', description: 'Zarządzaj usługami i czasem ich trwania.', robots: 'noindex, nofollow' });
 
 const api = useApi();
 const { showFlash } = useFlash();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'app-layout' });
 
-useHead({ title: 'Panel — Zarezerwuj.To' });
+useSeo({ title: 'Panel — Zarezerwuj.To', description: 'Zarządzaj rezerwacjami, usługami i dostępnością w panelu Zarezerwuj.To.', robots: 'noindex, nofollow' });
 
 const { bookingMode, user } = useAuth();
 const bookings = ref<{ data: { public_id: string; starts_at: string; status: string; activity: { name: string } | null }[] }>({
