@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Zarezerwuj.To — rezerwacje online">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1c17"/>
+      <stop offset="100%" stop-color="#207846"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="72" y="72" width="96" height="96" rx="24" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M100 96h40v10l-24 26h24v10h-40v-10l24-26h-24z" fill="#ffffff"/>
+  <text x="72" y="290" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="76" font-weight="700" fill="#ffffff">
+    Zarezerwuj.To
+  </text>
+  <text x="72" y="366" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="36" fill="#c7e6d2">
+    Rezerwacje online bez kolizji terminów
+  </text>
+  <text x="72" y="446" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="28" fill="#9fc7ae">
+    Usługi · Nieruchomości · Kalendarz Google
+  </text>
+  <text x="72" y="556" font-family="'JetBrains Mono', monospace" font-size="26" fill="#7fb493">
+    zarezerwuj.to
+  </text>
+</svg>
