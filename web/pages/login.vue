@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'auth' });
+definePageMeta({ layout: 'auth-layout' });
 
 const config = useRuntimeConfig();
 const { showFlash } = useFlash();

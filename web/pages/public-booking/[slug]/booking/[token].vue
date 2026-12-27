@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'public' });
+definePageMeta({ layout: 'public-layout' });
 
 const route = useRoute();
 const api = useApi();

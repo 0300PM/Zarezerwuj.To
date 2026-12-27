@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'app' });
+definePageMeta({ layout: 'app-layout' });
 
 useHead({ title: 'Waluty — Zarezerwuj.To' });
 

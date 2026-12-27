@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'public' });
+definePageMeta({ layout: 'public-layout' });
 
 useHead({ title: 'Zarezerwuj.To — rezerwacje online' });
 
