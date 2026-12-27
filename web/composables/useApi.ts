@@ -1,5 +1,11 @@
 interface ApiError {
   message?: string;
+  errors?: Record<string, string[]>;
+}
+
+export interface ApiFailure extends Error {
+  status?: number;
+  errors?: Record<string, string[]>;
 }
 
 export function useApi() {
@@ -27,9 +33,14 @@ export function useApi() {
         ...options,
       });
     } catch (error: unknown) {
-      const payload = (error as { data?: ApiError })?.data;
+      const response = error as { data?: ApiError; status?: number; statusCode?: number };
+      const payload = response?.data;
+      const failure = new Error(payload?.message ?? 'Request failed.') as ApiFailure;
 
-      throw new Error(payload?.message ?? 'Request failed.');
+      failure.status = response?.status ?? response?.statusCode;
+      failure.errors = payload?.errors;
+
+      throw failure;
     }
   };
 
