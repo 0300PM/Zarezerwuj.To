@@ -1,11 +1,11 @@
+import { ConnectedAccountEntity } from '../../entities/connected-account.entity';
+import { UserEntity } from '../../entities/user.entity';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
 import { google } from 'googleapis';
 import { Repository } from 'typeorm';
-import { randomBytes } from 'crypto';
-import { ConnectedAccountEntity } from '../../entities/connected-account.entity';
-import { UserEntity } from '../../entities/user.entity';
 
 export interface GoogleProfile {
   providerUserId: string;

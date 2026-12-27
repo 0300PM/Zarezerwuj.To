@@ -1,11 +1,11 @@
-import { Controller, Get, Post, Query, Res, UseGuards } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { UserEntity } from '../../entities/user.entity';
 import { AuthService } from './auth.service';
 import { SessionService } from './session.service';
+import { Controller, Get, Post, Query, Res, UseGuards } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Response } from 'express';
 
 const PROFILE_SCOPES = ['openid', 'profile', 'email'];
 
@@ -44,7 +44,7 @@ export class AuthController {
   logout(@Res({ passthrough: true }) response: Response) {
     response.clearCookie(this.sessions.issueCookieName(), { path: '/' });
 
-    return { message: 'Logged out.' };
+    return { message: 'auth.messages.logged_out' };
   }
 
   @Get('me')
