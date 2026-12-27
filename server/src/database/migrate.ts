@@ -6,8 +6,11 @@ import { AppModule } from '../app.module';
 async function run(): Promise<void> {
   const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error'] });
   const dataSource = app.get(DataSource);
+  const pending = await dataSource.showMigrations();
 
-  await dataSource.synchronize();
+  if (pending) {
+    await dataSource.runMigrations();
+  }
 
   await app.close();
 }
