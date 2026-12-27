@@ -1079,5 +1079,22 @@
   "unit.view.form_time_offs.validation_order": "Dátum/čas začiatku musí byť skôr ako dátum/čas konca.",
   "unit.view.form_time_offs.validation_reason_max": "Dôvod nesmie byť dlhší ako 255 znakov.",
   "unit.view.form_time_offs.validation_overlap": "Obdobia nedostupnosti sa nesmú prekrývať.",
-  "unit.view.form_time_offs.save_failed": "Obdobia nedostupnosti sa nepodarilo uložiť."
+  "unit.view.form_time_offs.save_failed": "Obdobia nedostupnosti sa nepodarilo uložiť.",
+  "unit.exceptions.working_hours_overlap": "Working hour intervals must not overlap.",
+  "public-booking.errors.page_not_found": "Public booking page not found.",
+  "public-booking.errors.booking_not_found": "Booking not found.",
+  "public-booking.errors.branch_not_found": "Branch not found.",
+  "public-booking.errors.unit_not_found": "Unit not found.",
+  "public-booking.errors.activity_not_found": "Activity not found.",
+  "booking.messages.not_found": "Booking not found.",
+  "booking.messages.cancelled": "Booking cancelled.",
+  "booking.messages.status_updated": "Booking status updated.",
+  "booking.messages.deleted": "Booking deleted.",
+  "auth.messages.logged_out": "Logged out.",
+  "calendar.errors.owner_not_resolved": "Booking owner could not be resolved.",
+  "calendar.errors.integration_required": "Google Calendar integration is required before creating bookings.",
+  "integration.calendar.messages.integration_not_found": "Calendar integration not found.",
+  "region.country.messages.not_found": "Country not found.",
+  "locale.validation.locale_invalid": "The selected language is not supported.",
+  "identity.messages.not_found": "Identity not found."
 }

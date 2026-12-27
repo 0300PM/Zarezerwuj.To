@@ -1079,5 +1079,22 @@
   "unit.view.form_time_offs.validation_order": "Data/godzina rozpoczęcia musi być wcześniejsza niż data/godzina zakończenia.",
   "unit.view.form_time_offs.validation_reason_max": "Powód nie może być dłuższy niż 255 znaków.",
   "unit.view.form_time_offs.validation_overlap": "Okresy niedostępności nie mogą się nakładać.",
-  "unit.view.form_time_offs.save_failed": "Nie udało się zapisać okresów niedostępności."
+  "unit.view.form_time_offs.save_failed": "Nie udało się zapisać okresów niedostępności.",
+  "unit.exceptions.working_hours_overlap": "Godziny pracy nie mogą się nakładać.",
+  "public-booking.errors.page_not_found": "Nie znaleziono publicznej strony rezerwacji.",
+  "public-booking.errors.booking_not_found": "Nie znaleziono rezerwacji.",
+  "public-booking.errors.branch_not_found": "Nie znaleziono oddziału.",
+  "public-booking.errors.unit_not_found": "Nie znaleziono jednostki.",
+  "public-booking.errors.activity_not_found": "Nie znaleziono usługi.",
+  "booking.messages.not_found": "Nie znaleziono rezerwacji.",
+  "booking.messages.cancelled": "Rezerwacja została anulowana.",
+  "booking.messages.status_updated": "Status rezerwacji został zaktualizowany.",
+  "booking.messages.deleted": "Rezerwacja została usunięta.",
+  "auth.messages.logged_out": "Wylogowano.",
+  "calendar.errors.owner_not_resolved": "Nie udało się ustalić właściciela rezerwacji.",
+  "calendar.errors.integration_required": "Integracja z Google Calendar jest wymagana przed utworzeniem rezerwacji.",
+  "integration.calendar.messages.integration_not_found": "Nie znaleziono integracji z kalendarzem.",
+  "region.country.messages.not_found": "Nie znaleziono kraju.",
+  "locale.validation.locale_invalid": "Wybrany język nie jest obsługiwany.",
+  "identity.messages.not_found": "Nie znaleziono tożsamości."
 }
