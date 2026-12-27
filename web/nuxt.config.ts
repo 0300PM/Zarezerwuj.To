@@ -23,6 +23,10 @@ export default defineNuxtConfig({
   },
   nitro: {
     compressPublicAssets: true,
+    prerender: {
+      routes: ['/', '/legal', '/sitemap.xml', '/robots.txt'],
+      crawlLinks: false,
+    },
   },
   app: {
     head: {
