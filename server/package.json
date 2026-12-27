@@ -10,7 +10,8 @@
     "lint": "eslint \"src/**/*.ts\"",
     "test": "jest",
     "migrate": "node dist/database/migrate.js",
-    "seed": "node dist/database/seed.js"
+    "seed": "node dist/database/seed.js",
+    "migration:generate": "typeorm migration:generate src/database/migrations/InitialSchema -d dist/database/data-source.js -o"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
