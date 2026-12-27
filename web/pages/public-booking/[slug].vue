@@ -29,7 +29,45 @@ const form = reactive({
   note: '',
 });
 
-useHead({ title: `${slug} — rezerwacja` });
+const seoConfig = useRuntimeConfig();
+const siteUrl = String(seoConfig.public.siteUrl ?? 'https://zarezerwuj.to').replace(/\/$/, '');
+
+useSeo({
+  title: `${slug} — rezerwacja online`,
+  description: `Zarezerwuj termin online u ${slug}. Wybierz usługę, datę i godzinę, a potwierdzenie otrzymasz e-mailem.`,
+  path: `/public-booking/${slug}`,
+  robots: 'index, follow',
+});
+
+watch(
+  page,
+  (value) => {
+    if (!value) {
+      return;
+    }
+
+    useHead({
+      title: `${value.brand_name} — rezerwacja online`,
+      script: [
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            name: value.brand_name,
+            url: `${siteUrl}/public-booking/${slug}`,
+            makesOffer: value.activities.map((activity) => ({
+              '@type': 'Offer',
+              name: activity.name,
+              description: `Czas trwania: ${activity.duration_minutes} min`,
+            })),
+          }),
+        },
+      ],
+    });
+  },
+  { immediate: true },
+);
 
 const loadSlots = async () => {
   if (!form.unit_public_id || !form.activity_public_id || !form.date) {

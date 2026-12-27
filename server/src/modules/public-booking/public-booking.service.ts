@@ -1,15 +1,15 @@
+import { NotFoundException } from '../../common/errors/domain.exception';
+import { ActivityEntity } from '../../entities/activity.entity';
+import { BookingEntity } from '../../entities/booking.entity';
+import { BranchEntity } from '../../entities/branch.entity';
+import { IntegrationEntity } from '../../entities/integration.entity';
+import { UnitEntity } from '../../entities/unit.entity';
+import { UserIdentitySettingsEntity } from '../../entities/user-identity-settings.entity';
+import { BookingService } from '../booking/booking.service';
+import { CreateBookingData } from '../booking/dto/create-booking.data';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { NotFoundException } from '../../common/errors/domain.exception';
-import { BookingEntity } from '../../entities/booking.entity';
-import { BranchEntity } from '../../entities/branch.entity';
-import { UnitEntity } from '../../entities/unit.entity';
-import { ActivityEntity } from '../../entities/activity.entity';
-import { UserIdentitySettingsEntity } from '../../entities/user-identity-settings.entity';
-import { IntegrationEntity } from '../../entities/integration.entity';
-import { BookingService } from '../booking/booking.service';
-import { CreateBookingData } from '../booking/dto/create-booking.data';
 
 @Injectable()
 export class PublicBookingService {
@@ -28,13 +28,13 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Public booking page not found.');
+      throw new NotFoundException('public-booking.errors.page_not_found');
     }
 
     const available = await this.isPublicBookingAvailable(identity);
 
     if (!available) {
-      throw new NotFoundException('Public booking page not found.');
+      throw new NotFoundException('public-booking.errors.page_not_found');
     }
 
     const branches = await this.branches
@@ -74,7 +74,7 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Booking not found.');
+      throw new NotFoundException('public-booking.errors.booking_not_found');
     }
 
     const booking = await this.bookings
@@ -88,7 +88,7 @@ export class PublicBookingService {
       .getOne();
 
     if (!booking) {
-      throw new NotFoundException('Booking not found.');
+      throw new NotFoundException('public-booking.errors.booking_not_found');
     }
 
     return {
@@ -127,7 +127,7 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Public booking page not found.');
+      throw new NotFoundException('public-booking.errors.page_not_found');
     }
 
     const branch = await this.branches.findOne({
@@ -135,7 +135,7 @@ export class PublicBookingService {
     });
 
     if (!branch) {
-      throw new NotFoundException('Branch not found.');
+      throw new NotFoundException('public-booking.errors.branch_not_found');
     }
 
     const unit = await this.units.findOne({
@@ -143,7 +143,7 @@ export class PublicBookingService {
     });
 
     if (!unit) {
-      throw new NotFoundException('Unit not found.');
+      throw new NotFoundException('public-booking.errors.unit_not_found');
     }
 
     const activity = await this.activities.findOne({
@@ -151,7 +151,7 @@ export class PublicBookingService {
     });
 
     if (!activity) {
-      throw new NotFoundException('Activity not found.');
+      throw new NotFoundException('public-booking.errors.activity_not_found');
     }
 
     const priced = await this.units
@@ -162,7 +162,7 @@ export class PublicBookingService {
       .getCount();
 
     if (priced === 0) {
-      throw new NotFoundException('Activity not found.');
+      throw new NotFoundException('public-booking.errors.activity_not_found');
     }
 
     return this.bookingService.createPublic(data);
@@ -207,7 +207,7 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Branch not found.');
+      throw new NotFoundException('public-booking.errors.branch_not_found');
     }
 
     const branch = await this.branches.findOne({
@@ -215,7 +215,7 @@ export class PublicBookingService {
     });
 
     if (!branch) {
-      throw new NotFoundException('Branch not found.');
+      throw new NotFoundException('public-booking.errors.branch_not_found');
     }
 
     return branch.id;
@@ -225,7 +225,7 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Unit not found.');
+      throw new NotFoundException('public-booking.errors.unit_not_found');
     }
 
     const unit = await this.units.findOne({
@@ -233,7 +233,7 @@ export class PublicBookingService {
     });
 
     if (!unit) {
-      throw new NotFoundException('Unit not found.');
+      throw new NotFoundException('public-booking.errors.unit_not_found');
     }
 
     return unit.id;
@@ -243,7 +243,7 @@ export class PublicBookingService {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Activity not found.');
+      throw new NotFoundException('public-booking.errors.activity_not_found');
     }
 
     const activity = await this.activities.findOne({
@@ -251,7 +251,7 @@ export class PublicBookingService {
     });
 
     if (!activity) {
-      throw new NotFoundException('Activity not found.');
+      throw new NotFoundException('public-booking.errors.activity_not_found');
     }
 
     return activity.id;
