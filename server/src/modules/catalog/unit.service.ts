@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { randomBytes } from 'crypto';
-import { NotFoundException } from '../../common/errors/domain.exception';
+import { ValidationException } from '../../common/errors/domain.exception';
 import { RecurringTimeOffEntity } from '../../entities/recurring-time-off.entity';
 import { TimeOffEntity } from '../../entities/time-off.entity';
 import { UnitEntity } from '../../entities/unit.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { WorkingHourEntity } from '../../entities/working-hour.entity';
 import { UnitPayloadDto } from './dto/unit.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
+import { Repository } from 'typeorm';
 
 const MAX_UNITS_PER_USER = 50;
 
@@ -65,7 +65,7 @@ export class UnitService {
     const count = await this.units.count({ where: { user_id: user.id } });
 
     if (count >= MAX_UNITS_PER_USER) {
-      throw new Error('unit.messages.limit_reached');
+      throw new ValidationException('unit.messages.limit_reached');
     }
 
     const unit = this.units.create({
@@ -167,7 +167,7 @@ export class UnitService {
 
     for (const row of days) {
       if (row.valid_from && row.valid_until && row.valid_until < row.valid_from) {
-        throw new Error('unit.exceptions.recurring_time_offs_invalid_date_range');
+        throw new ValidationException('unit.exceptions.recurring_time_offs_invalid_date_range');
       }
     }
 
@@ -205,7 +205,7 @@ export class UnitService {
 
     for (let index = 1; index < sorted.length; index += 1) {
       if (sorted[index].starts_at < sorted[index - 1].ends_at) {
-        throw new Error('unit.exceptions.time_offs_overlap');
+        throw new ValidationException('unit.exceptions.time_offs_overlap');
       }
     }
 
@@ -259,7 +259,7 @@ export class UnitService {
 
     for (let index = 1; index < sorted.length; index += 1) {
       if (sorted[index].start < sorted[index - 1].end) {
-        throw new Error(errorKey);
+        throw new ValidationException(errorKey);
       }
     }
   }

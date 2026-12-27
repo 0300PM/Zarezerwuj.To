@@ -1,12 +1,13 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DomainException } from '../../common/errors/domain.exception';
 import { BookingCalendarEventEntity } from '../../entities/booking-calendar-event.entity';
 import { BookingEntity } from '../../entities/booking.entity';
 import { IntegrationEntity } from '../../entities/integration.entity';
 import { CalendarEventData } from './calendar-event.data';
 import { GoogleCalendarProvider } from './google-calendar.provider';
 import { GoogleTokenService } from './google-token.service';
+import { Injectable, Logger } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class CalendarSyncService {
@@ -24,7 +25,7 @@ export class CalendarSyncService {
     const ownerUserId = booking.branch?.user_id;
 
     if (!ownerUserId) {
-      throw new Error('Booking owner could not be resolved.');
+      throw new DomainException('calendar.errors.owner_not_resolved');
     }
 
     const integration = await this.integrations.findOne({
@@ -33,7 +34,7 @@ export class CalendarSyncService {
     });
 
     if (!integration || !integration.calendarSettings?.selected_calendar_id) {
-      throw new Error('Google Calendar integration is required before creating bookings.');
+      throw new DomainException('calendar.errors.integration_required');
     }
 
     const validIntegration = await this.tokenService.ensureValidToken(integration);

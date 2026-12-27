@@ -1,8 +1,8 @@
+import { NotFoundException } from '../../common/errors/domain.exception';
+import { CountryEntity } from '../../entities/country.entity';
 import { Controller, Get, Query } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { NotFoundException } from '../../common/errors/domain.exception';
-import { CountryEntity } from '../../entities/country.entity';
 
 @Controller('api/branch-options')
 export class BranchOptionsController {
@@ -16,7 +16,7 @@ export class BranchOptionsController {
     });
 
     if (!country) {
-      throw new NotFoundException('region/country.messages.not_found');
+      throw new NotFoundException('region.country.messages.not_found');
     }
 
     const data = (country.timezones ?? [])

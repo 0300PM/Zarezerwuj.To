@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
 import { TimeRange } from '../../common/domain/time-range';
 import { SlotGenerationException } from '../../common/errors/booking.exceptions';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class SlotGeneratorService {

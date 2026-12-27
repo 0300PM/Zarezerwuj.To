@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { randomBytes } from 'crypto';
-import { NotFoundException } from '../../common/errors/domain.exception';
+import { ValidationException } from '../../common/errors/domain.exception';
 import { PropertyEntity } from '../../entities/property.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { PropertyPayloadDto } from './dto/property.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
+import { Repository } from 'typeorm';
 
 const MAX_PROPERTIES_PER_USER = 10;
 
@@ -33,7 +33,7 @@ export class PropertyService {
     const count = await this.properties.count({ where: { user_id: user.id } });
 
     if (count >= MAX_PROPERTIES_PER_USER) {
-      throw new Error('property.messages.limit_reached');
+      throw new ValidationException('property.messages.limit_reached');
     }
 
     const saved = await this.properties.save(

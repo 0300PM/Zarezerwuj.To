@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { randomBytes } from 'crypto';
-import { NotFoundException } from '../../common/errors/domain.exception';
+import { ValidationException } from '../../common/errors/domain.exception';
 import { BookingEntity } from '../../entities/booking.entity';
 import { BranchEntity } from '../../entities/branch.entity';
 import { UnitEntity } from '../../entities/unit.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { BranchPayloadDto } from './dto/branch.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
+import { Repository } from 'typeorm';
 
 const MAX_BRANCHES_PER_USER = 10;
 
@@ -39,7 +39,7 @@ export class BranchService {
     const count = await this.branches.count({ where: { user_id: user.id } });
 
     if (count >= MAX_BRANCHES_PER_USER) {
-      throw new Error('branch.messages.limit_reached');
+      throw new ValidationException('branch.messages.limit_reached');
     }
 
     const branch = this.branches.create({
@@ -78,13 +78,13 @@ export class BranchService {
     const unitsCount = await this.units.count({ where: { branch_id: branch.id } });
 
     if (unitsCount > 0) {
-      throw new Error('branch.messages.has_units');
+      throw new ValidationException('branch.messages.has_units');
     }
 
     const bookingsCount = await this.bookings.count({ where: { branch_id: branch.id } });
 
     if (bookingsCount > 0) {
-      throw new Error('branch.messages.has_bookings');
+      throw new ValidationException('branch.messages.has_bookings');
     }
 
     await this.branches.delete({ id: branch.id });

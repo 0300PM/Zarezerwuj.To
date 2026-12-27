@@ -1,8 +1,9 @@
+import { DomainException } from '../../common/errors/domain.exception';
+import { IntegrationEntity } from '../../entities/integration.entity';
+import { CalendarEventData } from './calendar-event.data';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { google } from 'googleapis';
-import { IntegrationEntity } from '../../entities/integration.entity';
-import { CalendarEventData } from './calendar-event.data';
 
 @Injectable()
 export class GoogleCalendarProvider {
@@ -10,15 +11,15 @@ export class GoogleCalendarProvider {
 
   private createClient(integration: IntegrationEntity) {
     if (integration.provider !== 'google') {
-      throw new Error('integration/calendar.messages.not_google_integration');
+      throw new DomainException('integration.calendar.messages.not_google_integration');
     }
 
     if (!integration.is_active) {
-      throw new Error('integration/calendar.messages.integration_inactive');
+      throw new DomainException('integration.calendar.messages.integration_inactive');
     }
 
     if (!integration.access_token) {
-      throw new Error('integration/calendar.messages.missing_access_token');
+      throw new DomainException('integration.calendar.messages.missing_access_token');
     }
 
     const client = new google.auth.OAuth2(

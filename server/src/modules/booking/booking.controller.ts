@@ -1,12 +1,13 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { OnboardingGuard } from '../../common/guards/onboarding.guard';
-import { BookingEntity, BookingStatus } from '../../entities/booking.entity';
+import { BookingEntity } from '../../entities/booking.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { BookingService } from './booking.service';
+import { BookingStatusPayloadDto } from './dto/booking.dto';
+import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Controller('api/bookings')
 @UseGuards(AuthGuard, OnboardingGuard)
@@ -46,32 +47,32 @@ export class BookingController {
   }
 
   @Post(':id/cancel')
-  async cancel(@CurrentUser() user: UserEntity, @Param('id') id: string) {
-    const booking = await this.findOwned(user, Number(id));
+  async cancel(@CurrentUser() user: UserEntity, @Param('id', ParseIntPipe) id: number) {
+    const booking = await this.findOwned(user, id);
     const cancelled = await this.service.cancel(booking);
 
-    return { message: 'Booking cancelled.', data: this.serialize(cancelled) };
+    return { message: 'booking.messages.cancelled', data: this.serialize(cancelled) };
   }
 
   @Patch(':id/status')
   async updateStatus(
     @CurrentUser() user: UserEntity,
-    @Param('id') id: string,
-    @Body() body: { status: BookingStatus },
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: BookingStatusPayloadDto,
   ) {
-    const booking = await this.findOwned(user, Number(id));
-    const updated = await this.service.updateStatus(booking, body.status);
+    const booking = await this.findOwned(user, id);
+    const updated = await this.service.updateStatus(booking, body.status as BookingEntity['status']);
 
-    return { message: 'Booking status updated.', data: this.serialize(updated) };
+    return { message: 'booking.messages.status_updated', data: this.serialize(updated) };
   }
 
   @Delete(':id')
-  async destroy(@CurrentUser() user: UserEntity, @Param('id') id: string) {
-    const booking = await this.findOwned(user, Number(id));
+  async destroy(@CurrentUser() user: UserEntity, @Param('id', ParseIntPipe) id: number) {
+    const booking = await this.findOwned(user, id);
 
     await this.bookings.delete({ id: booking.id });
 
-    return { message: 'Booking deleted.' };
+    return { message: 'booking.messages.deleted' };
   }
 
   private async findOwned(user: UserEntity, id: number): Promise<BookingEntity> {
@@ -81,7 +82,7 @@ export class BookingController {
     });
 
     if (!booking || booking.branch?.user_id !== user.id) {
-      throw new Error('Booking not found.');
+      throw new NotFoundException('booking.messages.not_found');
     }
 
     return booking;

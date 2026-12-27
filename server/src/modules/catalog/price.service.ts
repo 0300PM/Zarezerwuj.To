@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { NotFoundException } from '../../common/errors/domain.exception';
+import { ValidationException } from '../../common/errors/domain.exception';
 import { ActivityEntity } from '../../entities/activity.entity';
 import { BranchEntity } from '../../entities/branch.entity';
 import { PriceEntity } from '../../entities/price.entity';
 import { UnitEntity } from '../../entities/unit.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { PricePayloadDto } from './dto/price.dto';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class PriceService {
@@ -62,25 +62,25 @@ export class PriceService {
     const branch = await this.branches.findOne({ where: { id: payload.branch_id, user_id: user.id } });
 
     if (!branch) {
-      throw new Error('price.validation.branch_not_found');
+      throw new ValidationException('price.validation.branch_not_found');
     }
 
     const unit = await this.units.findOne({ where: { id: payload.unit_id, user_id: user.id, branch_id: branch.id } });
 
     if (!unit) {
-      throw new Error('price.validation.unit_not_found');
+      throw new ValidationException('price.validation.unit_not_found');
     }
 
     const activity = await this.activities.findOne({ where: { id: payload.activity_id, user_id: user.id } });
 
     if (!activity) {
-      throw new Error('price.validation.activity_not_found');
+      throw new ValidationException('price.validation.activity_not_found');
     }
 
     const existing = await this.prices.findOne({ where: { unit_id: unit.id, activity_id: activity.id } });
 
     if (existing) {
-      throw new Error('price.validation.price_already_exists');
+      throw new ConflictException('price.validation.price_already_exists');
     }
 
     const saved = await this.prices.save(

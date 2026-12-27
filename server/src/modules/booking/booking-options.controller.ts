@@ -1,5 +1,5 @@
-import { Controller, Get, Query } from '@nestjs/common';
 import { BookingOptionsQuery } from './queries/booking-options.query';
+import { Controller, Get, Query } from '@nestjs/common';
 
 @Controller('api/booking-options')
 export class BookingOptionsController {

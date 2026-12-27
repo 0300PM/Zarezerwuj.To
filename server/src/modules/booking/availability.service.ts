@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
 import { TimeRange } from '../../common/domain/time-range';
+import { BookingEntity } from '../../entities/booking.entity';
+import { WorkingHourEntity } from '../../entities/working-hour.entity';
 import { AvailabilityRepository } from './availability.repository';
 import { AvailabilityQueryDto } from './dto/availability-query.dto';
 import { SlotGeneratorService } from './slot-generator.service';
-import { WorkingHourEntity } from '../../entities/working-hour.entity';
-import { BookingEntity } from '../../entities/booking.entity';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AvailabilityService {

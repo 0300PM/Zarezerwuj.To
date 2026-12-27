@@ -1,9 +1,10 @@
+import { DomainException } from '../../common/errors/domain.exception';
+import { IntegrationEntity } from '../../entities/integration.entity';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { google } from 'googleapis';
 import { Repository } from 'typeorm';
-import { IntegrationEntity } from '../../entities/integration.entity';
 
 @Injectable()
 export class GoogleTokenService {
@@ -16,15 +17,15 @@ export class GoogleTokenService {
 
   async ensureValidToken(integration: IntegrationEntity): Promise<IntegrationEntity> {
     if (integration.provider !== 'google') {
-      throw new Error('integration/calendar.messages.not_google_integration');
+      throw new DomainException('integration.calendar.messages.not_google_integration');
     }
 
     if (!integration.is_active) {
-      throw new Error('integration/calendar.messages.integration_inactive');
+      throw new DomainException('integration.calendar.messages.integration_inactive');
     }
 
     if (!integration.access_token) {
-      throw new Error('integration/calendar.messages.missing_access_token');
+      throw new DomainException('integration.calendar.messages.missing_access_token');
     }
 
     if (!integration.tokenExpiresSoon(GoogleTokenService.EXPIRING_SOON_BUFFER_SECONDS)) {

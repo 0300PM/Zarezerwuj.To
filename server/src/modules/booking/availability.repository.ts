@@ -1,12 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Between, LessThan, MoreThan, Not, Repository } from 'typeorm';
 import { ActivityEntity } from '../../entities/activity.entity';
 import { BookingEntity } from '../../entities/booking.entity';
 import { RecurringTimeOffEntity } from '../../entities/recurring-time-off.entity';
 import { TimeOffEntity } from '../../entities/time-off.entity';
 import { WorkingHourEntity } from '../../entities/working-hour.entity';
 import { AvailabilityQueryDto } from './dto/availability-query.dto';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Between, LessThan, MoreThan, Not, Repository } from 'typeorm';
 
 @Injectable()
 export class AvailabilityRepository {

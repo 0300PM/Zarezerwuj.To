@@ -1,11 +1,12 @@
-import { Body, Controller, Get, Param, Post, Query, Res, UseGuards } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { UserEntity } from '../../entities/user.entity';
 import { AuthService } from '../auth/auth.service';
 import { CalendarService } from './calendar.service';
+import { SelectCalendarPayloadDto } from './dto/calendar.dto';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Query, Res, UseGuards } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Response } from 'express';
 
 const CALENDAR_SCOPES = ['https://www.googleapis.com/auth/calendar'];
 
@@ -61,9 +62,9 @@ export class CalendarController {
   @Post(':integrationId/select')
   select(
     @CurrentUser() user: UserEntity,
-    @Param('integrationId') integrationId: string,
-    @Body() body: { calendar_id: string },
+    @Param('integrationId', ParseIntPipe) integrationId: number,
+    @Body() body: SelectCalendarPayloadDto,
   ) {
-    return this.service.selectCalendar(user, Number(integrationId), body.calendar_id);
+    return this.service.selectCalendar(user, integrationId, body.calendar_id);
   }
 }

@@ -1,38 +1,29 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AuthGuard } from '../../common/guards/auth.guard';
-import { BookingModeGuard } from '../../common/guards/booking-mode.guard';
 import { OnboardingGuard } from '../../common/guards/onboarding.guard';
+import { ServiceModeGuard } from '../../common/guards/service-mode.guard';
 import { UserEntity } from '../../entities/user.entity';
 import { ActivityService } from './activity.service';
 import { BranchService } from './branch.service';
 import { ActivityPayloadDto } from './dto/activity.dto';
 import { BranchPayloadDto } from './dto/branch.dto';
-import { PricePayloadDto } from './dto/price.dto';
+import { PricePayloadDto, PriceUpdatePayloadDto } from './dto/price.dto';
 import { PropertyPayloadDto } from './dto/property.dto';
+import { RecurringTimeOffsPayloadDto, TimeOffsPayloadDto, WorkingHoursPayloadDto } from './dto/unit-schedule.dto';
 import { UnitPayloadDto } from './dto/unit.dto';
 import { PriceService } from './price.service';
 import { PropertyService } from './property.service';
-import { RecurringTimeOffPayload, TimeOffPayload, UnitService, WorkingHourPayload } from './unit.service';
-
-const servicesGuard = {
-  provide: 'CATALOG_SERVICES_MODE_GUARD',
-  useFactory: () => new BookingModeGuard('services'),
-};
-
-const propertiesGuard = {
-  provide: 'CATALOG_PROPERTIES_MODE_GUARD',
-  useFactory: () => new BookingModeGuard('properties'),
-};
+import { UnitService } from './unit.service';
+import { Body, Controller, DefaultValuePipe, Delete, Get, Param, ParseIntPipe, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 
 @Controller('api/activities')
-@UseGuards(AuthGuard, OnboardingGuard)
+@UseGuards(AuthGuard, OnboardingGuard, ServiceModeGuard.forMode('services'))
 export class ActivityController {
   constructor(private readonly service: ActivityService) {}
 
   @Get()
-  index(@CurrentUser() user: UserEntity, @Query('page') page = '1') {
-    return this.service.list(user, Number(page));
+  index(@CurrentUser() user: UserEntity, @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number) {
+    return this.service.list(user, page);
   }
 
   @Post()
@@ -52,18 +43,18 @@ export class ActivityController {
 
   @Delete(':publicId')
   destroy(@CurrentUser() user: UserEntity, @Param('publicId') publicId: string) {
-    return this.service.remove(user, publicId).then(() => ({ message: 'Activity deleted.' }));
+    return this.service.remove(user, publicId).then(() => ({ message: 'activity.messages.deleted' }));
   }
 }
 
 @Controller('api/branches')
-@UseGuards(AuthGuard, OnboardingGuard)
+@UseGuards(AuthGuard, OnboardingGuard, ServiceModeGuard.forMode('services'))
 export class BranchController {
   constructor(private readonly service: BranchService) {}
 
   @Get()
-  index(@CurrentUser() user: UserEntity, @Query('page') page = '1') {
-    return this.service.list(user, Number(page));
+  index(@CurrentUser() user: UserEntity, @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number) {
+    return this.service.list(user, page);
   }
 
   @Post()
@@ -83,18 +74,18 @@ export class BranchController {
 
   @Delete(':publicId')
   destroy(@CurrentUser() user: UserEntity, @Param('publicId') publicId: string) {
-    return this.service.remove(user, publicId).then(() => ({ message: 'Branch deleted.' }));
+    return this.service.remove(user, publicId).then(() => ({ message: 'branch.messages.deleted' }));
   }
 }
 
 @Controller('api/units')
-@UseGuards(AuthGuard, OnboardingGuard)
+@UseGuards(AuthGuard, OnboardingGuard, ServiceModeGuard.forMode('services'))
 export class UnitController {
   constructor(private readonly service: UnitService) {}
 
   @Get()
-  index(@CurrentUser() user: UserEntity, @Query('page') page = '1') {
-    return this.service.list(user, Number(page));
+  index(@CurrentUser() user: UserEntity, @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number) {
+    return this.service.list(user, page);
   }
 
   @Post()
@@ -114,14 +105,14 @@ export class UnitController {
 
   @Delete(':publicId')
   destroy(@CurrentUser() user: UserEntity, @Param('publicId') publicId: string) {
-    return this.service.remove(user, publicId).then(() => ({ message: 'Unit deleted.' }));
+    return this.service.remove(user, publicId).then(() => ({ message: 'unit.messages.deleted' }));
   }
 
   @Put(':publicId/working-hours')
   replaceWorkingHours(
     @CurrentUser() user: UserEntity,
     @Param('publicId') publicId: string,
-    @Body() body: { days: WorkingHourPayload[] },
+    @Body() body: WorkingHoursPayloadDto,
   ) {
     return this.service.replaceWorkingHours(user, publicId, body.days ?? []);
   }
@@ -130,7 +121,7 @@ export class UnitController {
   replaceRecurringTimeOffs(
     @CurrentUser() user: UserEntity,
     @Param('publicId') publicId: string,
-    @Body() body: { days: RecurringTimeOffPayload[] },
+    @Body() body: RecurringTimeOffsPayloadDto,
   ) {
     return this.service.replaceRecurringTimeOffs(user, publicId, body.days ?? []);
   }
@@ -139,14 +130,14 @@ export class UnitController {
   replaceTimeOffs(
     @CurrentUser() user: UserEntity,
     @Param('publicId') publicId: string,
-    @Body() body: { items: TimeOffPayload[] },
+    @Body() body: TimeOffsPayloadDto,
   ) {
     return this.service.replaceTimeOffs(user, publicId, body.items ?? []);
   }
 }
 
 @Controller('api/prices')
-@UseGuards(AuthGuard, OnboardingGuard)
+@UseGuards(AuthGuard, OnboardingGuard, ServiceModeGuard.forMode('services'))
 export class PriceController {
   constructor(private readonly service: PriceService) {}
 
@@ -161,24 +152,24 @@ export class PriceController {
   }
 
   @Patch(':id')
-  update(@CurrentUser() user: UserEntity, @Param('id') id: string, @Body() body: { price: string }) {
-    return this.service.update(user, Number(id), body.price);
+  update(@CurrentUser() user: UserEntity, @Param('id', ParseIntPipe) id: number, @Body() body: PriceUpdatePayloadDto) {
+    return this.service.update(user, id, body.price);
   }
 
   @Delete(':id')
-  destroy(@CurrentUser() user: UserEntity, @Param('id') id: string) {
-    return this.service.remove(user, Number(id)).then(() => ({ message: 'Price deleted.' }));
+  destroy(@CurrentUser() user: UserEntity, @Param('id', ParseIntPipe) id: number) {
+    return this.service.remove(user, id).then(() => ({ message: 'price.messages.deleted' }));
   }
 }
 
 @Controller('api/properties')
-@UseGuards(AuthGuard, OnboardingGuard)
+@UseGuards(AuthGuard, OnboardingGuard, ServiceModeGuard.forMode('properties'))
 export class PropertyController {
   constructor(private readonly service: PropertyService) {}
 
   @Get()
-  index(@CurrentUser() user: UserEntity, @Query('page') page = '1') {
-    return this.service.list(user, Number(page));
+  index(@CurrentUser() user: UserEntity, @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number) {
+    return this.service.list(user, page);
   }
 
   @Post()
@@ -198,8 +189,6 @@ export class PropertyController {
 
   @Delete(':publicId')
   destroy(@CurrentUser() user: UserEntity, @Param('publicId') publicId: string) {
-    return this.service.remove(user, publicId).then(() => ({ message: 'Property deleted.' }));
+    return this.service.remove(user, publicId).then(() => ({ message: 'property.messages.deleted' }));
   }
 }
-
-export const CATALOG_GUARDS = [servicesGuard, propertiesGuard];

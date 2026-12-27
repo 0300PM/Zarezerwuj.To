@@ -119,7 +119,7 @@ export class BookingService {
     });
 
     if (!loaded) {
-      throw new NotFoundException('Booking not found.');
+      throw new NotFoundException('booking.messages.not_found');
     }
 
     try {

@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { IntegrationCalendarSettingEntity } from '../../entities/integration-calendar-setting.entity';
 import { IntegrationEntity } from '../../entities/integration.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { GoogleCalendarProvider } from './google-calendar.provider';
 import { GoogleTokenService } from './google-token.service';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class CalendarService {
@@ -111,7 +111,7 @@ export class CalendarService {
     const integration = await this.integrations.findOne({ where: { id: integrationId, user_id: user.id } });
 
     if (!integration) {
-      throw new Error('integration/calendar.messages.integration_not_found');
+      throw new NotFoundException('integration.calendar.messages.integration_not_found');
     }
 
     const settings = (await this.settings.findOne({ where: { integration_id: integration.id } })) ??

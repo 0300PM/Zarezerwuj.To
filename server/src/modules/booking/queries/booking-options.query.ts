@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { NotFoundException } from '../../../common/errors/domain.exception';
 import { TimeRange, formatDateTime, formatTime } from '../../../common/domain/time-range';
+import { NotFoundException } from '../../../common/errors/domain.exception';
 import { ActivityEntity } from '../../../entities/activity.entity';
 import { BranchEntity } from '../../../entities/branch.entity';
 import { UnitEntity } from '../../../entities/unit.entity';
 import { UserIdentitySettingsEntity } from '../../../entities/user-identity-settings.entity';
 import { AvailabilityService } from '../availability.service';
 import { AvailabilityQueryDto } from '../dto/availability-query.dto';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class BookingOptionsQuery {
@@ -25,7 +25,7 @@ export class BookingOptionsQuery {
     const identity = await this.identities.findOne({ where: { slug } });
 
     if (!identity) {
-      throw new NotFoundException('Identity not found.');
+      throw new NotFoundException('identity.messages.not_found');
     }
 
     return identity;
@@ -58,7 +58,7 @@ export class BookingOptionsQuery {
     const unit = await this.unitsRepository.findOne({ where: { user_id: userId, public_id: unitPublicId } });
 
     if (!unit) {
-      throw new NotFoundException('Unit not found.');
+      throw new NotFoundException('unit.messages.not_found');
     }
 
     const rows = await this.activitiesRepository
@@ -101,7 +101,7 @@ export class BookingOptionsQuery {
     const branch = await this.branches.findOne({ where: { user_id: userId, public_id: branchPublicId } });
 
     if (!branch) {
-      throw new NotFoundException('Branch not found.');
+      throw new NotFoundException('branch.messages.not_found');
     }
 
     const unit = await this.unitsRepository.findOne({
@@ -109,7 +109,7 @@ export class BookingOptionsQuery {
     });
 
     if (!unit) {
-      throw new NotFoundException('Unit not found.');
+      throw new NotFoundException('unit.messages.not_found');
     }
 
     const activity = await this.activitiesRepository
@@ -122,7 +122,7 @@ export class BookingOptionsQuery {
       .getOne();
 
     if (!activity) {
-      throw new NotFoundException('Activity not found.');
+      throw new NotFoundException('activity.messages.not_found');
     }
 
     const query = AvailabilityQueryDto.from(branch.id, unit.id, activity.id, date);

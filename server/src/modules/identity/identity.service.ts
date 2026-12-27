@@ -1,7 +1,3 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { NotFoundException } from '../../common/errors/domain.exception';
 import { ActivityEntity } from '../../entities/activity.entity';
 import { BranchEntity } from '../../entities/branch.entity';
 import { CountryEntity } from '../../entities/country.entity';
@@ -11,6 +7,9 @@ import { PropertyEntity } from '../../entities/property.entity';
 import { UserIdentitySettingsEntity } from '../../entities/user-identity-settings.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { LocaleService } from '../locale/locale.service';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 export interface IdentityPayload {
   mode: 'services' | 'properties';
@@ -98,7 +97,7 @@ export class IdentityService {
     const duplicate = await this.identities.findOne({ where: { slug: payload.slug } });
 
     if (duplicate && duplicate.user_id !== user.id) {
-      throw new Error('identity.validation.slug_unique');
+      throw new ConflictException('identity.validation.slug_unique');
     }
 
     const identity = current ?? this.identities.create({ user_id: user.id });

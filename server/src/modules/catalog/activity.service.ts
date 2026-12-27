@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { randomBytes } from 'crypto';
-import { NotFoundException } from '../../common/errors/domain.exception';
+import { ValidationException } from '../../common/errors/domain.exception';
 import { ActivityEntity } from '../../entities/activity.entity';
 import { UserEntity } from '../../entities/user.entity';
 import { ActivityPayloadDto } from './dto/activity.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { randomBytes } from 'crypto';
+import { Repository } from 'typeorm';
 
 const MAX_ACTIVITIES_PER_USER = 100;
 
@@ -33,7 +33,7 @@ export class ActivityService {
     const count = await this.activities.count({ where: { user_id: user.id } });
 
     if (count >= MAX_ACTIVITIES_PER_USER) {
-      throw new Error('activity.messages.limit_reached');
+      throw new ValidationException('activity.messages.limit_reached');
     }
 
     const activity = this.activities.create({

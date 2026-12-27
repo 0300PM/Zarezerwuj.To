@@ -1,6 +1,9 @@
+import { LocaleUpdatePayloadDto } from './dto/locale.dto';
+import { LOCALE_COOKIE, LocaleService } from './locale.service';
 import { Body, Controller, Get, Post, Res } from '@nestjs/common';
 import { Response } from 'express';
-import { LocaleService } from './locale.service';
+
+const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
 @Controller('api/locale')
 export class LocaleController {
@@ -12,11 +15,15 @@ export class LocaleController {
   }
 
   @Post()
-  update(@Body() body: { locale: string }, @Res({ passthrough: true }) response: Response) {
+  update(@Body() body: LocaleUpdatePayloadDto, @Res({ passthrough: true }) response: Response) {
     const locale = this.locales.isSupported(body?.locale) ? body.locale : null;
 
     if (locale) {
-      response.cookie('zarezerwujto_locale', locale, { path: '/', maxAge: 1000 * 60 * 60 * 24 * 365 });
+      response.cookie(LOCALE_COOKIE, locale, {
+        path: '/',
+        sameSite: 'lax',
+        maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS * 1000,
+      });
     }
 
     return { data: locale };

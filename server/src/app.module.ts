@@ -1,7 +1,12 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { LocaleMiddleware } from './common/middleware/locale.middleware';
+import { I18nValidationPipe } from './common/pipes/i18n-validation.pipe';
+import { DomainExceptionFilter } from './common/filters/domain-exception.filter';
 import { configuration } from './config/configuration';
 import { ENTITIES } from './entities';
 import { AuthController } from './modules/auth/auth.controller';
@@ -17,7 +22,6 @@ import { SlotGeneratorService } from './modules/booking/slot-generator.service';
 import {
   ActivityController,
   BranchController,
-  CATALOG_GUARDS,
   PriceController,
   PropertyController,
   UnitController,
@@ -47,6 +51,12 @@ import { WebhookController } from './modules/webhook/webhook.controller';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [configuration] }),
     JwtModule.register({}),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        { name: 'short', ttl: 1000, limit: 10 },
+        { name: 'long', ttl: 60000, limit: 120 },
+      ],
+    }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
@@ -57,7 +67,8 @@ import { WebhookController } from './modules/webhook/webhook.controller';
         password: config.get<string>('database.password'),
         database: config.get<string>('database.name'),
         entities: ENTITIES,
-        synchronize: true,
+        synchronize: false,
+        migrationsRun: false,
         charset: 'utf8mb4',
       }),
     }),
@@ -81,7 +92,6 @@ import { WebhookController } from './modules/webhook/webhook.controller';
     WebhookController,
   ],
   providers: [
-    ...CATALOG_GUARDS,
     ActivityService,
     AuthService,
     AvailabilityRepository,
@@ -102,6 +112,13 @@ import { WebhookController } from './modules/webhook/webhook.controller';
     SessionService,
     SlotGeneratorService,
     UnitService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_PIPE, useClass: I18nValidationPipe },
+    { provide: APP_FILTER, useClass: DomainExceptionFilter },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(LocaleMiddleware).forRoutes('*');
+  }
+}
