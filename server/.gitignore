@@ -1,2 +1,9 @@
-.idea
+node_modules
 dist
+.idea
+.vscode
+.env
+.env.*
+!.env.example
+*.log
+coverage
