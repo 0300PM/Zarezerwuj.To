@@ -6,6 +6,13 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { salonApi } from '@/services/api'
 import type { SalonCard as SalonCardType } from '@/types'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({
+  title: 'Salony fryzjerskie i barber shopy w Polsce',
+  description: 'Katalog salonów fryzjerskich i barber shopów w Polsce – opinie, cenniki, dostępne terminy.',
+  path: '/salony',
+})
 
 const salons = ref<SalonCardType[]>([])
 const loading = ref(true)

@@ -7,8 +7,31 @@ import StarRating from '@/components/ui/StarRating.vue'
 import { barberApi, reviewApi, salonApi, serviceApi } from '@/services/api'
 import type { Employee, Review, SalonCard as SalonCardType, Service } from '@/types'
 import { SERVICE_CATEGORIES, useFormat } from '@/composables/useFormat'
+import { useSeo } from '@/composables/useSeo'
 
 const { price, formatDate } = useFormat()
+
+useSeo({
+  title: 'Twój fryzjer wolny już dziś – rezerwacje online',
+  description:
+    'Zarezerwuj wizytę u fryzjera lub barbera online. Znajdź salon w swojej okolicy, wybierz usługę i termin – bez telefonów, 24/7.',
+  path: '/',
+  jsonLd: {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Jak zarezerwować wizytę u fryzjera?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Wybierz salon, usługę i wolny termin w kalendarzu, a następnie potwierdź rezerwację. Zajmuje to kilka sekund.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Czy rezerwacja jest darmowa?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Tak. Rezerwacja wizyt w Zarezerwuj.To jest bezpłatna dla klientów.' },
+      },
+    ],
+  },
+})
 
 const salons = ref<SalonCardType[]>([])
 const barbers = ref<Employee[]>([])

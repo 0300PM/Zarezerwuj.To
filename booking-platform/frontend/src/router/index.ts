@@ -15,6 +15,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'salon/:id/rezerwuj', name: 'booking', component: () => import('@/views/BookingView.vue') },
       { path: 'login', name: 'login', component: () => import('@/views/auth/LoginView.vue'), meta: { guest: true } },
       { path: 'rejestracja', name: 'register', component: () => import('@/views/auth/RegisterView.vue'), meta: { guest: true } },
+      { path: ':pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
     ],
   },
   {
@@ -51,7 +52,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'opinie', name: 'admin-reviews', component: () => import('@/views/admin/AdminReviewsView.vue') },
     ],
   },
-  { path: '/:pathMatch(.*)*', redirect: '/' },
+  { path: '/:pathMatch(.*)*', redirect: '/404' },
 ]
 
 const router = createRouter({

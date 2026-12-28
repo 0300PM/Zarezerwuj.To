@@ -10,6 +10,7 @@ import { apiErrorMessage } from '@/services/http'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
 import { SALON_TYPES, SERVICE_CATEGORIES, useFormat } from '@/composables/useFormat'
+import { useSeo } from '@/composables/useSeo'
 import type { Review, SalonDetail } from '@/types'
 
 const route = useRoute()
@@ -44,6 +45,7 @@ async function load() {
     const id = route.params.id as string
     salon.value = await salonApi.detail(id)
     reviews.value = await reviewApi.list({ salon_id: id, limit: 20 })
+    applySeo()
   } catch (e) {
     error.value = apiErrorMessage(e)
   } finally {
@@ -68,6 +70,44 @@ async function toggleFavorite() {
   } finally {
     favoriteBusy.value = false
   }
+}
+
+function applySeo() {
+  const s = salon.value
+  if (!s) return
+  useSeo({
+    title: `${s.name} – ${s.city} | rezerwacja online`,
+    description: s.description?.slice(0, 155) || `Zarezerwuj wizytę w ${s.name}, ${s.street}, ${s.city}. Cennik, opinie i wolne terminy.`,
+    image: s.cover_image_url || undefined,
+    path: `/salon/${s.id}`,
+    jsonLd: [
+      {
+        '@type': 'HairSalon',
+        name: s.name,
+        description: s.description,
+        image: s.cover_image_url,
+        telephone: s.phone,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: s.street,
+          postalCode: s.postal_code,
+          addressLocality: s.city,
+          addressCountry: 'PL',
+        },
+        geo: s.latitude && s.longitude ? { '@type': 'GeoCoordinates', latitude: s.latitude, longitude: s.longitude } : undefined,
+        aggregateRating: { '@type': 'AggregateRating', ratingValue: s.rating_avg, reviewCount: s.rating_count },
+        priceRange: '$$',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Strona główna', item: 'https://zarezerwuj.to/' },
+          { '@type': 'ListItem', position: 2, name: 'Salony', item: 'https://zarezerwuj.to/salony' },
+          { '@type': 'ListItem', position: 3, name: s.name, item: `https://zarezerwuj.to/salon/${s.id}` },
+        ],
+      },
+    ],
+  })
 }
 
 function startBooking(serviceId?: string) {

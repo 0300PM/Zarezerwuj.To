@@ -2,6 +2,9 @@ import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'ax
 
 export const API_BASE = (import.meta.env.VITE_API_BASE as string) || '/api/v1'
 
+/** Tryb demonstracyjny: VITE_USE_MOCKS=true podmienia warstwę HTTP na lokalne dane. */
+export const USE_MOCKS = String(import.meta.env.VITE_USE_MOCKS || '') === 'true'
+
 const ACCESS_KEY = 'zt_access_token'
 const REFRESH_KEY = 'zt_refresh_token'
 
@@ -27,6 +30,13 @@ export const http: AxiosInstance = axios.create({
   timeout: 20000,
   headers: { 'Content-Type': 'application/json' },
 })
+
+if (USE_MOCKS) {
+  // W trybie demo adapter podmienia transport od razu – pierwszy request nie zdąży uciec do sieci.
+  http.defaults.adapter = (config) => mockAdapterPromise.then((m) => m.mockAdapter(config))
+}
+
+const mockAdapterPromise = USE_MOCKS ? import('./mockAdapter') : Promise.resolve({ mockAdapter: undefined as never })
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = tokenStore.access

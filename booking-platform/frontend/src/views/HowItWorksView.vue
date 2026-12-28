@@ -1,5 +1,12 @@
 <script setup lang="ts">
 import { CalendarCheck, Scissors, ShieldCheck, BellRing, Star, Users } from 'lucide-vue-next'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({
+  title: 'Jak to działa – rezerwacja wizyty w 3 krokach',
+  description: 'Dowiedz się, jak w trzech krokach zarezerwować wizytę u fryzjera lub barbera w Zarezerwuj.To.',
+  path: '/jak-to-dziala',
+})
 
 const clientSteps = [
   { icon: Scissors, title: 'Znajdź salon lub barbera', desc: 'Filtruj po mieście, odległości, cenie, ocenach i dostępności terminu.' },

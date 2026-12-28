@@ -9,9 +9,16 @@ import { salonApi } from '@/services/api'
 import { apiErrorMessage } from '@/services/http'
 import type { SalonCard as SalonCardType } from '@/types'
 import { SALON_TYPES, SERVICE_CATEGORIES } from '@/composables/useFormat'
+import { useSeo } from '@/composables/useSeo'
 
 const route = useRoute()
 const router = useRouter()
+
+useSeo({
+  title: 'Znajdź fryzjera – wyszukiwarka salonów i barber shopów',
+  description: 'Przeszukaj salony fryzjerskie i barber shopy: filtruj po mieście, odległości, cenie, ocenie i dostępności terminu.',
+  path: '/szukaj',
+})
 
 const items = ref<SalonCardType[]>([])
 const total = ref(0)
