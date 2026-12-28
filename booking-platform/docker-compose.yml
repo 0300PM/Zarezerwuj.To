@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# Zarezerwuj.To – wersja produkcyjna (PostgreSQL + FastAPI + Vue/Nginx)
+# Uruchomienie:  cp backend/.env.example backend/.env && docker compose up -d --build
+# ---------------------------------------------------------------------------
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zarezerwuj}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zarezerwuj}
+      POSTGRES_DB: ${POSTGRES_DB:-zarezerwuj}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-zarezerwuj} -d ${POSTGRES_DB:-zarezerwuj}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - zt
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-zarezerwuj}:${POSTGRES_PASSWORD:-zarezerwuj}@db:5432/${POSTGRES_DB:-zarezerwuj}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - '8000'
+    networks:
+      - zt
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: /api/v1
+        VITE_USE_MOCKS: 'false'
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '${WEB_PORT:-8080}:80'
+    networks:
+      - zt
+
+volumes:
+  pgdata:
+  uploads:
+
+networks:
+  zt:
+    driver: bridge

@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Zarezerwuj.To – wersja deweloperska (hot reload frontendu i backendu)
+# Uruchomienie:  docker compose -f docker-compose.dev.yml up -d --build
+# ---------------------------------------------------------------------------
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zarezerwuj}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zarezerwuj}
+      POSTGRES_DB: ${POSTGRES_DB:-zarezerwuj}
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-zarezerwuj}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ztdev
+
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-zarezerwuj}:${POSTGRES_PASSWORD:-zarezerwuj}@db:5432/${POSTGRES_DB:-zarezerwuj}
+      ENVIRONMENT: development
+      DEBUG: 'true'
+    volumes:
+      - ./backend:/app
+      - uploads_dev:/app/uploads
+    ports:
+      - '8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ztdev
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 5173"
+    environment:
+      VITE_API_BASE: http://127.0.0.1:8000/api/v1
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - '5173:5173'
+    depends_on:
+      - api
+    networks:
+      - ztdev
+
+volumes:
+  pgdata_dev:
+  uploads_dev:
+
+networks:
+  ztdev:
+    driver: bridge
