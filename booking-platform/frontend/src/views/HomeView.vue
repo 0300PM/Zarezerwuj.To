@@ -102,12 +102,12 @@ onMounted(async () => {
     </section>
 
     <!-- WYSZUKIWARKA -->
-    <section class="container-page relative z-10 -mt-10">
+    <section class="container-page relative z-10 -mt-8 sm:-mt-10">
       <SearchBar />
     </section>
 
     <!-- POLECANE SALONY -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <div class="flex items-end justify-between gap-4">
         <div>
           <p class="text-sm font-semibold uppercase tracking-widest text-gold-600">Polecane</p>
@@ -116,20 +116,20 @@ onMounted(async () => {
         <RouterLink to="/szukaj" class="hidden text-sm font-semibold text-ink-700 hover:text-gold-700 sm:inline-flex sm:items-center sm:gap-1">Wszystkie salony <ArrowRight :size="15" /></RouterLink>
       </div>
 
-      <div v-if="loading" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-if="loading" class="grid-cards mt-8">
         <div v-for="i in 3" :key="i" class="card h-80 animate-pulse bg-ink-50" />
       </div>
-      <div v-else-if="salons.length" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-else-if="salons.length" class="grid-cards mt-8">
         <SalonCard v-for="s in salons" :key="s.id" :salon="s" />
       </div>
       <p v-else class="mt-8 text-sm text-ink-500">Nie znaleźliśmy jeszcze salonów do wyświetlenia.</p>
     </section>
 
     <!-- NAJLEPIEJ OCENIANI FRYZJERZY -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <p class="text-sm font-semibold uppercase tracking-widest text-gold-600">Top eksperci</p>
       <h2 class="section-title mt-1">Najlepiej oceniani fryzjerzy</h2>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid-cards mt-8">
         <div v-for="b in barbers" :key="b.id" class="card flex items-center gap-4 p-5">
           <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold-100 font-display text-lg font-bold text-gold-700">
             {{ b.full_name.split(' ').map((x) => x[0]).slice(0, 2).join('') }}
@@ -145,10 +145,10 @@ onMounted(async () => {
     </section>
 
     <!-- NAJPOPULARNIEJSZE USŁUGI -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <p class="text-sm font-semibold uppercase tracking-widest text-gold-600">Cennik</p>
       <h2 class="section-title mt-1">Najpopularniejsze usługi</h2>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid-cards mt-8">
         <RouterLink to="/szukaj" v-for="s in services" :key="s.id" class="card flex items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift">
           <div class="min-w-0">
             <p class="truncate font-semibold text-ink-900">{{ s.name }}</p>
@@ -160,11 +160,11 @@ onMounted(async () => {
     </section>
 
     <!-- JAK TO DZIAŁA -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <div class="rounded-4xl bg-ink-50 p-8 sm:p-12">
         <p class="text-sm font-semibold uppercase tracking-widest text-gold-600">Jak to działa?</p>
         <h2 class="section-title mt-1">Trzy kroki do nowej fryzury</h2>
-        <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <div class="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
           <div v-for="(st, i) in steps" :key="st.title">
             <div class="flex items-center gap-3">
               <span class="grid h-11 w-11 place-items-center rounded-2xl bg-white text-gold-600 shadow-card"><component :is="st.icon" :size="20" /></span>
@@ -182,10 +182,10 @@ onMounted(async () => {
     </section>
 
     <!-- OPINIE -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <p class="text-sm font-semibold uppercase tracking-widest text-gold-600">Opinie</p>
       <h2 class="section-title mt-1">Co mówią klienci</h2>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="grid-cards mt-8">
         <div v-for="t in testimonials" :key="t.name" class="card p-6">
           <StarRating :value="t.rating" :size="15" />
           <p class="mt-4 text-sm leading-relaxed text-ink-700">„{{ t.text }}”</p>
@@ -193,7 +193,7 @@ onMounted(async () => {
         </div>
       </div>
 
-      <div v-if="reviews.length" class="mt-8 grid gap-4 md:grid-cols-2">
+      <div v-if="reviews.length" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="r in reviews.slice(0, 4)" :key="r.id" class="card p-5">
           <div class="flex items-center justify-between gap-3">
             <p class="font-semibold text-ink-900">{{ r.client_name || 'Klient' }}</p>
@@ -206,7 +206,7 @@ onMounted(async () => {
     </section>
 
     <!-- CTA -->
-    <section class="container-page mt-20">
+    <section class="container-page section">
       <div class="relative overflow-hidden rounded-4xl bg-ink-950 px-8 py-14 text-center text-white sm:px-14">
         <Users :size="40" class="mx-auto text-gold-400" />
         <h2 class="mt-4 font-display text-2xl font-bold sm:text-4xl">Prowadzisz salon lub jesteś barberem?</h2>
