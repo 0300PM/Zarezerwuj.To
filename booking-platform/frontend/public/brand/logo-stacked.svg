@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" role="img" aria-label="Zarezerwuj.To">
+  <defs>
+    <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C877"/><stop offset="1" stop-color="#B08D57"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="320" rx="36" fill="#0B0C0E"/>
+  <g transform="translate(132 48)">
+    <rect width="96" height="96" rx="26" fill="#1A1C20" stroke="#2E3238"/>
+    <g fill="none" stroke="url(#gs)" stroke-width="6" stroke-linecap="round">
+      <path d="M32 20 L58 68"/><path d="M64 20 L38 68"/>
+    </g>
+    <circle cx="34" cy="78" r="7.5" fill="none" stroke="url(#gs)" stroke-width="5"/>
+    <circle cx="62" cy="78" r="7.5" fill="none" stroke="url(#gs)" stroke-width="5"/>
+  </g>
+  <text x="180" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#FFFFFF">Zarezerwuj<tspan fill="#D2A94A">.To</tspan></text>
+  <text x="180" y="246" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" letter-spacing="3.6" fill="#9AA0A6">REZERWACJE ONLINE</text>
+</svg>
