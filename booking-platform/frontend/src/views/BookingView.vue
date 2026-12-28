@@ -11,6 +11,9 @@ import { useBookingStore } from '@/stores/booking'
 import { useToast } from '@/composables/useToast'
 import { SERVICE_CATEGORIES, useFormat } from '@/composables/useFormat'
 import dayjs from 'dayjs'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({ title: 'Rezerwacja wizyty', description: 'Zarezerwuj termin wizyty online.', noindex: true })
 
 const route = useRoute()
 const router = useRouter()

@@ -6,6 +6,9 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 import { useAuthStore } from '@/stores/auth'
 import { apiErrorMessage } from '@/services/http'
 import { useToast } from '@/composables/useToast'
+import { useSeo } from '@/composables/useSeo'
+
+useSeo({ title: 'Zaloguj się', description: 'Zaloguj się do swojego konta Zarezerwuj.To.', path: '/login', noindex: true })
 
 const auth = useAuthStore()
 const route = useRoute()
