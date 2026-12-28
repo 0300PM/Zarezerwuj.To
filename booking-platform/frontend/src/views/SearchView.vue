@@ -170,7 +170,7 @@ onMounted(() => {
       </div>
     </div>
 
-    <div class="mt-6 grid gap-8 lg:grid-cols-[280px_1fr]">
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
       <!-- FILTRY -->
       <aside :class="['space-y-5', showFilters ? 'block' : 'hidden lg:block']">
         <div class="card space-y-4 p-5">
@@ -242,11 +242,11 @@ onMounted(() => {
       <div>
         <div v-if="error" class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{{ error }}</div>
 
-        <div v-if="loading" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div v-if="loading" class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
           <div v-for="i in 6" :key="i" class="card h-80 animate-pulse bg-ink-50" />
         </div>
 
-        <div v-else-if="items.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div v-else-if="items.length" class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
           <SalonCard v-for="s in items" :key="s.id" :salon="s" />
         </div>
 

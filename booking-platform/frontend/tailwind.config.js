@@ -2,6 +2,25 @@
 export default {
   content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   theme: {
+    /**
+     * SZTYWNE BREAKPOINTY (mobile-first: style bazowe = telefon, potem rosną).
+     * Jeden zestaw dla całej aplikacji – bez breakpointów „pomiędzy".
+     *  xs   360px  małe telefony
+     *  sm   640px  duże telefony / małe tablety
+     *  md   768px  tablet pionowo
+     *  lg   1024px tablet poziomo / mały laptop
+     *  xl   1280px desktop
+     *  2xl  1536px duży desktop
+     * Kolejność jest istotna – Tailwind nadpisuje klasy w tej kolejności.
+     */
+    screens: {
+      xs: '360px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         ink: {

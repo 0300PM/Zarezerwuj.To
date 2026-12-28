@@ -176,23 +176,23 @@ onMounted(loadSalon)
     </div>
 
     <template v-else-if="store.salon">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 class="font-display text-3xl font-bold">Rezerwacja wizyty</h1>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="min-w-0">
+          <h1 class="font-display text-2xl font-bold sm:text-3xl">Rezerwacja wizyty</h1>
           <p class="mt-1 text-sm text-ink-500">{{ store.salon.name }} · {{ store.salon.street }}, {{ store.salon.city }}</p>
         </div>
-        <RouterLink :to="`/salon/${store.salon.id}`" class="text-sm font-semibold text-gold-700 hover:underline">Zobacz profil salonu</RouterLink>
+        <RouterLink :to="`/salon/${store.salon.id}`" class="shrink-0 text-sm font-semibold text-gold-700 hover:underline">Zobacz profil salonu</RouterLink>
       </div>
 
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div class="space-y-6">
           <!-- KROK 1: USŁUGA -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-ink-900 text-sm font-bold text-white">1</span>
               <h2 class="font-display text-lg font-bold">Wybierz usługę</h2>
             </div>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 v-for="s in store.salon.services"
                 :key="s.id"
@@ -210,14 +210,14 @@ onMounted(loadSalon)
           </section>
 
           <!-- KROK 2: PRACOWNIK -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-ink-900 text-sm font-bold text-white">2</span>
               <h2 class="font-display text-lg font-bold">Wybierz fryzjera</h2>
             </div>
-            <div class="mt-4 flex flex-wrap gap-3">
+            <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
               <button
-                class="flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-medium transition-all"
+                class="flex w-full items-center gap-2 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all sm:w-auto sm:text-left"
                 :class="draft.employeeId === null ? 'border-gold-400 bg-gold-50 ring-2 ring-gold-200' : 'border-ink-200 hover:border-ink-400'"
                 @click="draft.employeeId = null"
               >
@@ -226,7 +226,7 @@ onMounted(loadSalon)
               <button
                 v-for="e in store.salon.employees"
                 :key="e.id"
-                class="flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-medium transition-all"
+                class="flex w-full items-center gap-2 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all sm:w-auto"
                 :class="draft.employeeId === e.id ? 'border-gold-400 bg-gold-50 ring-2 ring-gold-200' : 'border-ink-200 hover:border-ink-400'"
                 @click="draft.employeeId = e.id"
               >
@@ -236,17 +236,17 @@ onMounted(loadSalon)
           </section>
 
           <!-- KROK 3: TERMIN -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-ink-900 text-sm font-bold text-white">3</span>
               <h2 class="font-display text-lg font-bold">Wybierz datę i godzinę</h2>
             </div>
 
-            <div class="mt-4 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+            <div class="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2 no-scrollbar sm:mx-0 sm:px-0">
               <button
                 v-for="dt in dates"
                 :key="dt.value"
-                class="flex min-w-[68px] flex-col items-center rounded-2xl border px-3 py-2.5 transition-all"
+                class="flex min-w-[62px] shrink-0 flex-col items-center rounded-2xl border px-2.5 py-2.5 transition-all sm:min-w-[68px] sm:px-3"
                 :class="draft.date === dt.value ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-200 hover:border-ink-400'"
                 @click="draft.date = dt.value"
               >
@@ -287,12 +287,12 @@ onMounted(loadSalon)
           </section>
 
           <!-- KROK 4: DANE -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-ink-900 text-sm font-bold text-white">4</span>
               <h2 class="font-display text-lg font-bold">Twoje dane</h2>
             </div>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label class="label">Imię i nazwisko *</label>
                 <input v-model="draft.clientName" class="input" placeholder="Anna Kowalska" />
@@ -335,7 +335,7 @@ onMounted(loadSalon)
 
         <!-- PODSUMOWANIE -->
         <aside>
-          <div class="card sticky top-24 p-6">
+          <div class="card p-4 sm:p-5 lg:sticky lg:top-24 lg:p-6">
             <h3 class="font-display text-lg font-bold">Podsumowanie</h3>
             <div class="mt-4 space-y-3 text-sm">
               <div class="flex justify-between gap-3"><span class="text-ink-500">Salon</span><span class="text-right font-semibold">{{ store.salon.name }}</span></div>

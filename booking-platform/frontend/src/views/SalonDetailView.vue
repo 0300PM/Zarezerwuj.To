@@ -156,13 +156,13 @@ onMounted(load)
         </div>
       </div>
 
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div class="space-y-8">
           <!-- OPIS -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <h2 class="font-display text-xl font-bold">O salonie</h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-600">{{ salon.description || 'Salon nie dodał jeszcze opisu.' }}</p>
-            <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div class="rounded-2xl bg-ink-50 p-3">
                 <p class="text-xs text-ink-400">Rezerwacje</p>
                 <p class="mt-0.5 font-semibold">{{ salon.bookings_count }}</p>
@@ -179,7 +179,7 @@ onMounted(load)
           </section>
 
           <!-- USŁUGI -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <h2 class="font-display text-xl font-bold">Usługi i cennik</h2>
             <div v-for="[cat, list] in servicesByCategory" :key="cat" class="mt-5">
               <p class="text-xs font-semibold uppercase tracking-wide text-gold-600">{{ SERVICE_CATEGORIES[cat] || cat }}</p>
@@ -199,9 +199,9 @@ onMounted(load)
           </section>
 
           <!-- PRACOWNICY -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <h2 class="font-display text-xl font-bold">Zespół</h2>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div v-for="e in salon.employees" :key="e.id" class="flex items-center gap-4 rounded-2xl border border-ink-100 p-4">
                 <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold-100 font-display text-lg font-bold text-gold-700">
                   {{ e.full_name.split(' ').map((x) => x[0]).slice(0, 2).join('') }}
@@ -218,7 +218,7 @@ onMounted(load)
           <!-- GALERIA -->
           <section v-if="salon.gallery.length" class="card p-6">
             <h2 class="font-display text-xl font-bold">Galeria realizacji</h2>
-            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="mt-4 grid grid-cols-2 gap-3 xs:grid-cols-2 sm:grid-cols-3">
               <button v-for="g in salon.gallery" :key="g.id" class="group overflow-hidden rounded-2xl" @click="activeImage = g.url">
                 <img :src="g.url" :alt="g.caption || 'Realizacja'" class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </button>
@@ -226,7 +226,7 @@ onMounted(load)
           </section>
 
           <!-- OPINIE -->
-          <section class="card p-6">
+          <section class="card p-4 sm:p-5 lg:p-6">
             <h2 class="font-display text-xl font-bold">Opinie klientów ({{ reviews.length }})</h2>
             <p v-if="!reviews.length" class="mt-3 text-sm text-ink-500">Ten salon nie ma jeszcze opinii.</p>
             <div v-else class="mt-4 space-y-4">
@@ -244,7 +244,7 @@ onMounted(load)
 
         <!-- SIDEBAR -->
         <aside class="space-y-6">
-          <div class="card sticky top-24 p-6">
+          <div class="card p-4 sm:p-5 lg:sticky lg:top-24 lg:p-6">
             <h3 class="font-display text-lg font-bold">Kontakt</h3>
             <ul class="mt-4 space-y-3 text-sm">
               <li class="flex items-start gap-2.5"><MapPin :size="16" class="mt-0.5 shrink-0 text-gold-500" /> <span>{{ salon.street }}<br />{{ salon.postal_code }} {{ salon.city }}</span></li>
