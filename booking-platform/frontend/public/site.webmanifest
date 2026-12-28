@@ -1,0 +1,15 @@
+{
+  "name": "Zarezerwuj.To – rezerwacje u fryzjerów i barberów",
+  "short_name": "Zarezerwuj.To",
+  "description": "Rezerwuj wizyty u najlepszych fryzjerów i barberów w Polsce – online, w kilka sekund.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0C0E",
+  "theme_color": "#0B0C0E",
+  "lang": "pl",
+  "icons": [
+    { "src": "/brand/logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

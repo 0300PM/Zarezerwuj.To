@@ -1,0 +1,10 @@
+# Zarezerwuj.To – robots
+User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /admin
+Disallow: /klient
+Disallow: /login
+Disallow: /rejestracja
+
+Sitemap: https://zarezerwuj.to/sitemap.xml

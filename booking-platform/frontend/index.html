@@ -2,16 +2,106 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Zarezerwuj.To – rezerwuj wizyty u najlepszych fryzjerów i barberów w Polsce online." />
-    <title>Zarezerwuj.To – rezerwacje u fryzjerów i barberów</title>
+    <meta name="theme-color" content="#0B0C0E" />
+    <title>Zarezerwuj.To – rezerwacje u fryzjerów i barberów online</title>
+    <meta
+      name="description"
+      content="Zarezerwuj.To – znajdź fryzjera lub barbera w swojej okolicy, wybierz usługę i zarezerwuj wizytę online w kilka sekund. Rezerwacje 24/7, bez telefonów."
+    />
+    <meta name="keywords" content="rezerwacja wizyt, fryzjer, barber, barber shop, salon fryzjerski, fryzjer Warszawa, rezerwacje online" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Zarezerwuj.To" />
+    <link rel="canonical" href="https://zarezerwuj.to/" />
+
+    <!-- Geo / lokalizacja -->
+    <meta name="geo.region" content="PL-MZ" />
+    <meta name="geo.placename" content="Warszawa" />
+    <meta name="geo.position" content="52.2297;21.0122" />
+    <meta name="ICBM" content="52.2297, 21.0122" />
+
+    <!-- Open Graph (Facebook, Messenger, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zarezerwuj.To" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://zarezerwuj.to/" />
+    <meta property="og:title" content="Zarezerwuj.To – Twój fryzjer wolny już dziś" />
+    <meta
+      property="og:description"
+      content="Salony fryzjerskie i barber shopy w jednym miejscu. Wybierz usługę, termin i zarezerwuj wizytę online w kilka sekund."
+    />
+    <meta property="og:image" content="https://zarezerwuj.to/social/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zarezerwuj.To – rezerwacje u fryzjerów i barberów" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@zarezerwujto" />
+    <meta name="twitter:creator" content="@zarezerwujto" />
+    <meta name="twitter:title" content="Zarezerwuj.To – Twój fryzjer wolny już dziś" />
+    <meta name="twitter:description" content="Rezerwacje online u fryzjerów i barberów w Polsce." />
+    <meta name="twitter:image" content="https://zarezerwuj.to/social/og-image.png" />
+
+    <!-- Ikony / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
   </head>
   <body class="bg-white text-ink-900 antialiased">
     <div id="app"></div>
+
+    <!-- Dane strukturalne (SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://zarezerwuj.to/#website",
+            "url": "https://zarezerwuj.to/",
+            "name": "Zarezerwuj.To",
+            "description": "Rezerwacje wizyt u fryzjerów i barberów online.",
+            "inLanguage": "pl-PL",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://zarezerwuj.to/szukaj?city={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://zarezerwuj.to/#organization",
+            "name": "Zarezerwuj.To",
+            "url": "https://zarezerwuj.to/",
+            "logo": "https://zarezerwuj.to/brand/logo-stacked.svg",
+            "image": "https://zarezerwuj.to/social/og-image.png",
+            "areaServed": { "@type": "Country", "name": "Polska" },
+            "sameAs": [
+              "https://www.facebook.com/zarezerwujto",
+              "https://x.com/zarezerwujto",
+              "https://www.instagram.com/zarezerwujto"
+            ]
+          },
+          {
+            "@type": "Service",
+            "name": "Rezerwacja wizyt fryzjerskich i barberskich online",
+            "provider": { "@id": "https://zarezerwuj.to/#organization" },
+            "serviceType": "Booking platform",
+            "areaServed": { "@type": "Country", "name": "Polska" }
+          }
+        ]
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
