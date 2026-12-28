@@ -51,8 +51,8 @@ onMounted(load)
 <template>
   <DashboardLayout title="Salony" subtitle="Weryfikuj i wyróżniaj salony na platformie.">
     <LoadingSpinner v-if="loading" />
-    <div v-else class="card overflow-hidden">
-      <table class="w-full text-sm">
+    <div v-else class="card overflow-x-auto">
+      <table class="w-full min-w-[680px] text-sm">
         <thead class="bg-ink-50 text-left text-xs uppercase tracking-wide text-ink-500">
           <tr><th class="px-5 py-3">Salon</th><th class="px-5 py-3">Miasto</th><th class="px-5 py-3">Ocena</th><th class="px-5 py-3">Status</th><th class="px-5 py-3"></th></tr>
         </thead>

@@ -24,8 +24,8 @@ onMounted(async () => {
 <template>
   <DashboardLayout title="Historia wizyt" subtitle="Wszystkie Twoje zakończone i anulowane rezerwacje.">
     <LoadingSpinner v-if="loading" />
-    <div v-else-if="items.length" class="card overflow-hidden">
-      <table class="w-full text-sm">
+    <div v-else-if="items.length" class="card overflow-x-auto">
+      <table class="w-full min-w-[680px] text-sm">
         <thead class="bg-ink-50 text-left text-xs uppercase tracking-wide text-ink-500">
           <tr><th class="px-5 py-3">Usługa</th><th class="px-5 py-3">Salon</th><th class="px-5 py-3">Termin</th><th class="px-5 py-3">Cena</th><th class="px-5 py-3">Status</th></tr>
         </thead>

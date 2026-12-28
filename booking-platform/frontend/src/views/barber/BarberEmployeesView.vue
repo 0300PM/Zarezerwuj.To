@@ -130,15 +130,15 @@ onMounted(load)
 
     <Teleport to="body">
       <div v-if="hoursFor" class="fixed inset-0 z-[90] grid place-items-center bg-ink-950/50 p-4 backdrop-blur-sm" @click.self="hoursFor = null">
-        <div class="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-lift">
-          <h3 class="font-display text-xl font-bold">Godziny pracy – {{ hoursFor.full_name }}</h3>
-          <div class="mt-4 space-y-2">
-            <div v-for="h in hours" :key="h.weekday" class="grid grid-cols-[110px_1fr_1fr_1fr_1fr] items-center gap-2 text-sm">
-              <span class="font-medium">{{ WEEKDAYS[h.weekday] }}</span>
+        <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-5 shadow-lift sm:p-6">
+          <h3 class="font-display text-lg font-bold sm:text-xl">Godziny pracy – {{ hoursFor.full_name }}</h3>
+          <div class="mt-4 max-h-[60vh] space-y-2 overflow-y-auto pr-1">
+            <div v-for="h in hours" :key="h.weekday" class="grid grid-cols-2 items-center gap-2 rounded-2xl bg-ink-50 p-3 text-sm sm:grid-cols-[110px_1fr_1fr_1fr_1fr] sm:bg-transparent sm:p-0">
+              <span class="col-span-2 font-medium sm:col-span-1">{{ WEEKDAYS[h.weekday] }}</span>
               <input v-model="h.start_time" type="time" class="input py-1.5 text-xs" :disabled="h.is_day_off" />
               <input v-model="h.end_time" type="time" class="input py-1.5 text-xs" :disabled="h.is_day_off" />
               <input v-model="h.break_start" type="time" class="input py-1.5 text-xs" placeholder="przerwa" :disabled="h.is_day_off" />
-              <label class="flex items-center gap-1.5 text-xs"><input v-model="h.is_day_off" type="checkbox" class="h-4 w-4" /> Wolne</label>
+              <label class="col-span-2 flex items-center gap-1.5 text-xs sm:col-span-1"><input v-model="h.is_day_off" type="checkbox" class="h-4 w-4" /> Wolne</label>
             </div>
           </div>
           <div class="mt-5 flex justify-end gap-2">

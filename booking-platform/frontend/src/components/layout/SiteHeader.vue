@@ -62,7 +62,7 @@ onMounted(async () => {
     <div class="container-page flex h-16 items-center justify-between gap-4">
       <RouterLink to="/" class="flex items-center gap-2.5" @click="closeAll">
         <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink-900 text-gold-400"><Scissors :size="18" /></span>
-        <span class="font-display text-lg font-bold tracking-tight">Zarezerwuj<span class="text-gold-500">.To</span></span>
+        <span class="font-display text-base font-bold tracking-tight sm:text-lg">Zarezerwuj<span class="text-gold-500">.To</span></span>
       </RouterLink>
 
       <nav class="hidden items-center gap-1 lg:flex">
@@ -84,7 +84,7 @@ onMounted(async () => {
               <Bell :size="19" />
               <span v-if="notifications.unread > 0" class="absolute right-1.5 top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-400 px-1 text-[10px] font-bold text-ink-900">{{ notifications.unread }}</span>
             </button>
-            <div v-if="bellOpen" class="absolute right-0 mt-2 w-80 rounded-3xl border border-ink-100 bg-white p-3 shadow-lift">
+            <div v-if="bellOpen" class="fixed left-3 right-3 top-16 z-50 mt-1 max-h-[70vh] overflow-y-auto rounded-3xl border border-ink-100 bg-white p-3 shadow-lift sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 sm:max-h-none">
               <div class="flex items-center justify-between px-2 pb-2">
                 <p class="text-sm font-semibold">Powiadomienia</p>
                 <button v-if="notifications.unread > 0" class="text-xs font-medium text-gold-700 hover:underline" @click="notifications.markAllRead()">Oznacz wszystkie</button>
@@ -111,7 +111,7 @@ onMounted(async () => {
               <span class="hidden text-sm font-medium sm:block">{{ auth.user?.full_name.split(' ')[0] }}</span>
               <ChevronDown :size="16" class="text-ink-400" />
             </button>
-            <div v-if="userMenu" class="absolute right-0 mt-2 w-56 rounded-3xl border border-ink-100 bg-white p-2 shadow-lift">
+            <div v-if="userMenu" class="absolute right-0 mt-2 w-56 rounded-3xl border border-ink-100 bg-white p-2 shadow-lift max-[380px]:w-52">
               <RouterLink :to="dashboardLink" class="flex items-center gap-2 rounded-2xl px-3 py-2 text-sm hover:bg-ink-50"><CalendarCheck :size="16" /> Mój panel</RouterLink>
               <RouterLink to="/klient" class="flex items-center gap-2 rounded-2xl px-3 py-2 text-sm hover:bg-ink-50"><UserIcon :size="16" /> Moje konto</RouterLink>
               <button class="flex w-full items-center gap-2 rounded-2xl px-3 py-2 text-sm text-rose-600 hover:bg-rose-50" @click="logout"><LogOut :size="16" /> Wyloguj się</button>

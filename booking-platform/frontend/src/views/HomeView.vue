@@ -79,20 +79,20 @@ onMounted(async () => {
         <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80" alt="" class="h-full w-full object-cover" />
       </div>
       <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
-      <div class="container-page relative py-20 sm:py-28">
+      <div class="container-page relative py-14 sm:py-24 lg:py-28">
         <div class="max-w-2xl animate-fade-up">
           <span class="badge bg-white/10 text-gold-300"><Sparkles :size="13" /> Rezerwacje online 24/7</span>
-          <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.1] text-balance sm:text-6xl">
+          <h1 class="mt-5 font-display text-[2rem] font-extrabold leading-[1.1] text-balance sm:text-5xl lg:text-6xl">
             Twój fryzjer wolny <span class="text-gold-400">już dziś</span>.
           </h1>
-          <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-300">
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-300 sm:text-lg">
             Znajdź salon lub barbera w swojej okolicy, wybierz usługę i zarezerwuj termin w kilka sekund. Bez telefonów, bez czekania.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <RouterLink to="/szukaj" class="btn-gold">Znajdź fryzjera <ArrowRight :size="17" /></RouterLink>
             <RouterLink to="/rejestracja?role=barber" class="btn-outline border-white/25 bg-transparent text-white hover:border-white hover:bg-white/10">Dla salonów</RouterLink>
           </div>
-          <div class="mt-10 flex flex-wrap gap-8 text-sm">
+          <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4 text-sm sm:mt-10">
             <div><p class="font-display text-2xl font-bold text-gold-400">120+</p><p class="text-ink-400">salonów w Polsce</p></div>
             <div><p class="font-display text-2xl font-bold text-gold-400">18 tys.</p><p class="text-ink-400">rezerwacji miesięcznie</p></div>
             <div><p class="font-display text-2xl font-bold text-gold-400">4,8/5</p><p class="text-ink-400">średnia ocena</p></div>
@@ -209,7 +209,7 @@ onMounted(async () => {
     <section class="container-page mt-20">
       <div class="relative overflow-hidden rounded-4xl bg-ink-950 px-8 py-14 text-center text-white sm:px-14">
         <Users :size="40" class="mx-auto text-gold-400" />
-        <h2 class="mt-4 font-display text-3xl font-bold sm:text-4xl">Prowadzisz salon lub jesteś barberem?</h2>
+        <h2 class="mt-4 font-display text-2xl font-bold sm:text-4xl">Prowadzisz salon lub jesteś barberem?</h2>
         <p class="mx-auto mt-3 max-w-xl text-ink-300">
           Zarządzaj kalendarzem, pracownikami, cennikiem i klientami z jednego miejsca. Zacznij za darmo.
         </p>

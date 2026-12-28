@@ -9,10 +9,29 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-white text-ink-900 font-sans;
+    overflow-x: hidden;
+  }
+
+  /* RWD: na małych ekranach pola formularzy mają 16px, żeby iOS nie zoomował */
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Uwaga: bez globalnego `height: auto` – psuje ikony Lucide o stałym rozmiarze */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   h1, h2, h3 {

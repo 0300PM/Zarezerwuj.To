@@ -39,8 +39,8 @@ onMounted(async () => {
   <DashboardLayout title="Klienci" subtitle="Baza klientów i ich historia wizyt.">
     <input v-model="query" class="input mb-4 max-w-sm" placeholder="Szukaj po nazwisku lub telefonie…" />
     <LoadingSpinner v-if="loading" />
-    <div v-else-if="clients.length" class="card overflow-hidden">
-      <table class="w-full text-sm">
+    <div v-else-if="clients.length" class="card overflow-x-auto">
+      <table class="w-full min-w-[680px] text-sm">
         <thead class="bg-ink-50 text-left text-xs uppercase tracking-wide text-ink-500">
           <tr><th class="px-5 py-3">Klient</th><th class="px-5 py-3">Telefon</th><th class="px-5 py-3">Wizyty</th><th class="px-5 py-3">Wydał</th><th class="px-5 py-3">Ostatnia wizyta</th></tr>
         </thead>

@@ -149,18 +149,18 @@ onMounted(() => {
   <div class="container-page py-10">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="font-display text-3xl font-bold sm:text-4xl">Znajdź fryzjera</h1>
+        <h1 class="font-display text-2xl font-bold sm:text-4xl">Znajdź fryzjera</h1>
         <p class="mt-1 text-sm text-ink-500">
           <template v-if="!loading">{{ total }} {{ total === 1 ? 'salon' : 'salonów' }} spełnia Twoje kryteria</template>
           <template v-else>Szukamy najlepszych dopasowań…</template>
         </p>
       </div>
-      <div class="flex gap-2">
-        <BaseButton variant="outline" size="sm" @click="showFilters = !showFilters">
+      <div class="flex w-full gap-2 sm:w-auto">
+        <BaseButton variant="outline" size="sm" class="flex-1 sm:flex-none" @click="showFilters = !showFilters">
           <SlidersHorizontal :size="15" /> Filtry
           <span v-if="activeFilterCount" class="badge-gold">{{ activeFilterCount }}</span>
         </BaseButton>
-        <select v-model="filters.sort" class="input max-w-[190px] py-2 text-sm" @change="applyFilters">
+        <select v-model="filters.sort" class="input w-full max-w-none py-2 text-sm sm:w-auto sm:max-w-[190px]" @change="applyFilters">
           <option value="rating">Najwyżej oceniane</option>
           <option value="price_asc">Cena rosnąco</option>
           <option value="price_desc">Cena malejąco</option>
